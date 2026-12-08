@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Course details - CyberSec Academy">
+  <title id="pageTitle">Course Details | CyberSec Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="header" id="header">
+    <nav class="nav">
+      <a class="nav-logo" href="/">
+        <span class="logo-icon">CS</span>
+        <span>CyberSec Academy</span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a class="nav-link" href="/">Home</a></li>
+        <li><a class="nav-link" href="/courses">Courses</a></li>
+        <li><a class="nav-link btn btn-primary nav-cta" href="/login" data-auth="guest">Login</a></li>
+        <li><a class="nav-link btn btn-secondary nav-cta" href="/register" data-auth="guest">Register</a></li>
+        <li><a class="nav-link btn btn-primary nav-cta" href="/dashboard" data-auth="required" style="display:none;">Dashboard</a></li>
+        <li><a class="nav-link btn btn-secondary nav-cta" href="#" data-action="logout" data-auth="required" style="display:none;">Logout</a></li>
+        <li><a class="nav-link btn btn-outline nav-cta" href="/admin" data-auth="admin" style="display:none;">Admin</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Course Hero -->
+    <section class="course-hero" style="padding: 120px 0 60px; background: var(--bg-secondary); border-bottom: 1px solid var(--border-dim);">
+      <div class="container">
+        <div style="display: grid; grid-template-columns: 1fr 400px; gap: 40px; align-items: start;">
+          <div>
+            <nav class="breadcrumb" style="display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 0.875rem; color: var(--text-muted); margin-bottom: 16px;">
+              <a href="/" style="color: var(--text-muted);">Home</a>
+              <span style="color: var(--text-dim);">/</span>
+              <a href="/courses" style="color: var(--text-muted);">Courses</a>
+              <span style="color: var(--text-dim);">/</span>
+              <span style="color: var(--accent-primary);" id="breadcrumbTitle">Course Title</span>
+            </nav>
+            <div class="course-meta" style="display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px;">
+              <span class="tag" id="courseCategory">Category</span>
+              <span class="tag" id="courseLevel">Level</span>
+              <span class="tag featured-tag" id="featuredBadge" style="display:none; background: var(--warning-dim); border-color: var(--warning); color: var(--warning);">Featured</span>
+            </div>
+            <h1 class="page-title" id="courseTitle" style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; margin-bottom: 16px; font-family: var(--font-ui);">Course Title</h1>
+            <p class="page-sub" id="courseDescription" style="font-size: 1.125rem; color: var(--text-secondary); max-width: 700px;">Course description loading...</p>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 24px; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--border-dim);">
+              <div style="display: flex; align-items: center; gap: 8px; color: var(--text-secondary);">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                <span id="courseDuration">12 hours</span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 8px; color: var(--text-secondary);">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 16 17"></polyline><line x1="12" y1="4" x2="12" y2="20"></line></svg>
+                <span id="lessonsCount">24 lessons</span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 8px; color: var(--text-secondary);">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                <span id="courseInstructor">CyberSec Academy</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Enrollment Card -->
+          <div class="enrollment-card card card-glow" style="position: sticky; top: 100px; height: fit-content;">
+            <div class="enrollment-price" style="text-align: center; padding: 24px 0; border-bottom: 1px solid var(--border-dim);">
+              <span class="price-label" style="font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted);">Current Price</span>
+              <div class="price-display" style="margin-top: 8px;">
+                <span class="price-current" id="coursePrice" style="font-size: 3rem; font-weight: 700; font-family: var(--font-ui); color: var(--accent-primary);">₹2,999</span>
+                <span class="price-original" id="originalPrice" style="margin-left: 12px; text-decoration: line-through; color: var(--text-muted); font-size: 1.5rem;">₹4,999</span>
+              </div>
+              <div id="discountBadge" style="margin-top: 8px; display: none;">
+                <span class="tag" style="background: var(--success-dim); border-color: var(--success); color: var(--success);">40% OFF</span>
+              </div>
+            </div>
+
+            <div class="enrollment-actions" style="padding: 24px; display: flex; flex-direction: column; gap: 12px;">
+              <button class="btn btn-primary btn-lg" id="enrollBtn" style="width: 100%;" disabled>
+                <span class="btn-text">Enroll Now</span>
+                <span class="btn-loading" style="display:none;"><span class="loading-spinner" style="width:20px;height:20px;"></span> Processing...</span>
+              </button>
+              <button class="btn btn-secondary btn-lg" id="freeEnrollBtn" style="width: 100%; display: none;">
+                <span>Enroll Free</span>
+              </button>
+              <a href="/dashboard" class="btn btn-outline" id="continueLearningBtn" style="width: 100%; text-align: center; display: none;">
+                Continue Learning
+              </a>
+              <p id="loginPrompt" style="text-align: center; color: var(--text-muted); font-size: 0.875rem; display: none;">Please <a href="/login" style="color: var(--accent-primary);">log in</a> to enroll.</p>
+            </div>
+
+            <div class="enrollment-features" style="padding: 0 24px 24px; border-top: 1px solid var(--border-dim); margin-top: 16px;">
+              <div style="display: flex; align-items: center; gap: 10px; padding: 10px 0; color: var(--text-secondary); font-size: 0.875rem;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Lifetime access</span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 10px; padding: 10px 0; color: var(--text-secondary); font-size: 0.875rem;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Certificate of completion</span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 10px; padding: 10px 0; color: var(--text-secondary); font-size: 0.875rem;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Access on mobile & desktop</span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 10px; padding: 10px 0; color: var(--text-secondary); font-size: 0.875rem;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>30-day money-back guarantee</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Course Tabs -->
+    <section class="section" style="padding: 60px 0;">
+      <div class="container">
+        <div class="tabs-container">
+          <div class="tabs" role="tablist">
+            <button class="tab-btn active" data-tab="curriculum" role="tab" aria-selected="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 8px;"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="18" x2="20" y2="18"></line></svg>
+              Curriculum
+              <span class="tab-count mono" id="curriculumCount">0</span>
+            </button>
+            <button class="tab-btn" data-tab="requirements" role="tab" aria-selected="false">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 8px;"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+              Requirements
+            </button>
+            <button class="tab-btn" data-tab="outcomes" role="tab" aria-selected="false">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 8px;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+              Outcomes
+            </button>
+          </div>
+
+          <!-- Curriculum Panel -->
+          <div class="tab-panel active" id="curriculum" role="tabpanel">
+            <div id="curriculumContent">
+              <div class="loading-placeholder" style="text-align: center; padding: 60px; color: var(--text-muted);">
+                <span class="loading-spinner" style="width: 40px; height: 40px; margin-bottom: 16px; display: inline-block;"></span>
+                <p>Loading curriculum...</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Requirements Panel -->
+          <div class="tab-panel" id="requirements" role="tabpanel" style="display: none;">
+            <div class="card" style="padding: 32px;">
+              <h3 style="font-size: 1.25rem; margin-bottom: 20px; font-family: var(--font-ui);">Prerequisites</h3>
+              <ul id="requirementsList" style="list-style: none; display: flex; flex-direction: column; gap: 12px;">
+                <li style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: var(--bg-tertiary); border: 1px solid var(--border-dim); border-radius: var(--radius-md);">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Basic computer knowledge</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Outcomes Panel -->
+          <div class="tab-panel" id="outcomes" role="tabpanel" style="display: none;">
+            <div class="card" style="padding: 32px;">
+              <h3 style="font-size: 1.25rem; margin-bottom: 20px; font-family: var(--font-ui);">What You Will Learn</h3>
+              <ul id="outcomesList" style="list-style: none; display: flex; flex-direction: column; gap: 12px;">
+                <li style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: var(--bg-tertiary); border: 1px solid var(--border-dim); border-radius: var(--radius-md);">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                  <span>Master the fundamentals of ethical hacking</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Instructor Section -->
+    <section class="section" style="padding: 60px 0; background: var(--bg-secondary); border-top: 1px solid var(--border-dim);">
+      <div class="container">
+        <div style="display: grid; grid-template-columns: 120px 1fr; gap: 32px; align-items: center; max-width: 800px;">
+          <div style="text-align: center;">
+            <div id="instructorAvatar" style="width: 120px; height: 120px; border-radius: 50%; background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary)); display: flex; align-items: center; justify-content: center; font-size: 2.5rem; font-weight: 700; color: var(--bg-primary); margin: 0 auto 16px;">CS</div>
+            <h3 id="instructorName" style="font-family: var(--font-ui);">CyberSec Academy</h3>
+            <p style="color: var(--text-muted); font-size: 0.875rem;">Lead Instructor</p>
+          </div>
+          <div>
+            <h3 style="font-family: var(--font-ui); margin-bottom: 12px;">About the Instructor</h3>
+            <p id="instructorBio" style="color: var(--text-secondary); line-height: 1.7;">CyberSec Academy is a leading cybersecurity education platform dedicated to training the next generation of ethical hackers and security professionals.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>CyberSec Academy</h3>
+          <p>Ethical hacking education for the next generation of security professionals.</p>
+        </div>
+        <div class="footer-col"><h4>Courses</h4><a href="/courses?category=Fundamentals">Fundamentals</a><a href="/courses?category=Web Security">Web Security</a><a href="/courses?category=Network Security">Network Security</a><a href="/courses?category=Malware Analysis">Malware Analysis</a><a href="/courses?category=Bug Bounty">Bug Bounty</a></div>
+        <div class="footer-col"><h4>Resources</h4><a href="#">Blog</a><a href="#">Documentation</a><a href="#">Community</a><a href="#">CTF Challenges</a></div>
+        <div class="footer-col"><h4>Company</h4><a href="#">About Us</a><a href="#">Instructors</a><a href="#">Careers</a><a href="#">Contact</a></div>
+      </div>
+      <div class="footer-bottom"><p>© 2025 CyberSec Academy. All rights reserved.</p></div>
+    </div>
+  </footer>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script src="/js/app.js"></script>
+  <script>
+    // Course Detail Page Logic
+    let currentCourse = null;
+    let isEnrolled = false;
+
+    function getCourseIdFromUrl() {
+      const path = window.location.pathname;
+      const match = path.match(/\/course\/([^\/]+)/);
+      return match ? match[1] : null;
+    }
+
+    async function loadCourse() {
+      const courseId = getCourseIdFromUrl();
+      if (!courseId) {
+        window.location.href = '/courses';
+        return;
+      }
+
+      try {
+        const res = await fetch(`/api/courses/${courseId}`);
+        const data = await res.json();
+
+        if (!res.ok || !data.data) {
+          State.showToast('Not Found', 'Course not found', 'error');
+          setTimeout(() => window.location.href = '/courses', 2000);
+          return;
+        }
+
+        currentCourse = data.data;
+        renderCourse(currentCourse);
+        checkEnrollmentStatus(courseId);
+      } catch (err) {
+        console.error('Failed to load course:', err);
+        State.showToast('Error', 'Failed to load course details', 'error');
+      }
+    }
+
+    function renderCourse(course) {
+      document.title = `${course.title} | CyberSec Academy`;
+      document.getElementById('pageTitle').textContent = `${course.title} | CyberSec Academy`;
+      document.getElementById('breadcrumbTitle').textContent = course.title;
+      document.getElementById('courseTitle').textContent = course.title;
+      document.getElementById('courseDescription').textContent = course.description;
+      document.getElementById('courseCategory').textContent = course.category;
+      document.getElementById('courseLevel').textContent = course.level;
+      document.getElementById('courseDuration').textContent = course.duration;
+      document.getElementById('lessonsCount').textContent = `${course.lessonsCount} lessons`;
+      document.getElementById('courseInstructor').textContent = course.instructor;
+
+      // Price
+      const priceEl = document.getElementById('coursePrice');
+      const originalPriceEl = document.getElementById('originalPrice');
+      const discountBadge = document.getElementById('discountBadge');
+      const featuredBadge = document.getElementById('featuredBadge');
+
+      if (course.price === 0) {
+        priceEl.textContent = 'Free';
+        originalPriceEl.style.display = 'none';
+        discountBadge.style.display = 'none';
+      } else {
+        priceEl.textContent = '₹' + course.price.toLocaleString();
+        if (course.originalPrice && course.originalPrice > course.price) {
+          originalPriceEl.textContent = '₹' + course.originalPrice.toLocaleString();
+          originalPriceEl.style.display = 'inline';
+          const discount = Math.round((1 - course.price / course.originalPrice) * 100);
+          discountBadge.querySelector('.tag').textContent = `${discount}% OFF`;
+          discountBadge.style.display = 'block';
+        } else {
+          originalPriceEl.style.display = 'none';
+          discountBadge.style.display = 'none';
+        }
+      }
+
+      if (course.featured) {
+        featuredBadge.style.display = 'inline-flex';
+      }
+
+      // Curriculum
+      renderCurriculum(course.lessons || []);
+
+      // Requirements
+      const reqList = document.getElementById('requirementsList');
+      reqList.innerHTML = (course.requirements || []).map(req => `
+        <li style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: var(--bg-tertiary); border: 1px solid var(--border-dim); border-radius: var(--radius-md);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span>${req}</span>
+        </li>
+      `).join('');
+
+      // Outcomes
+      const outcomesList = document.getElementById('outcomesList');
+      outcomesList.innerHTML = (course.whatYouWillLearn || []).map(outcome => `
+        <li style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: var(--bg-tertiary); border: 1px solid var(--border-dim); border-radius: var(--radius-md);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+          <span>${outcome}</span>
+        </li>
+      `).join('');
+
+      // Instructor
+      document.getElementById('instructorName').textContent = course.instructor;
+    }
+
+    function renderCurriculum(lessons) {
+      const container = document.getElementById('curriculumContent');
+      const countEl = document.getElementById('curriculumCount');
+
+      countEl.textContent = lessons.length;
+
+      if (lessons.length === 0) {
+        container.innerHTML = '<p style="text-align: center; color: var(--text-muted); padding: 40px;">No lessons available yet.</p>';
+        return;
+      }
+
+      // Group lessons by modules (for now, just render as list)
+      container.innerHTML = `
+        <div class="accordion" style="display: flex; flex-direction: column; gap: 12px;">
+          <div class="accordion-item" style="border: 1px solid var(--border-dim); border-radius: var(--radius-md); overflow: hidden;">
+            <div class="accordion-header" style="display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; background: var(--bg-tertiary); cursor: pointer; border-bottom: 1px solid var(--border-dim);">
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <span class="mono" style="color: var(--accent-primary); font-size: 1.25rem;">01</span>
+                <span style="font-weight: 600;">Course Content</span>
+              </div>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="transition: transform var(--transition-fast);"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </div>
+            <div class="accordion-content" style="max-height: 0; overflow: hidden; transition: max-height 0.3s ease;">
+              <div style="padding: 16px 20px; display: flex; flex-direction: column; gap: 8px;">
+                ${lessons.map((lesson, index) => `
+                  <a href="/course/${currentCourse.id}/learn?lesson=${lesson.id}" class="lesson-item" style="display: flex; align-items: center; gap: 16px; padding: 12px 16px; background: var(--bg-primary); border: 1px solid var(--border-dim); border-radius: var(--radius-sm); transition: all var(--transition-fast); text-decoration: none; color: var(--text-primary);" data-lesson-id="${lesson.id}">
+                    <span class="lesson-number mono" style="width: 32px; text-align: center; color: var(--accent-primary);">${index + 1}</span>
+                    <div style="flex: 1;">
+                      <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+                        <h4 style="font-size: 0.9375rem; font-weight: 500;">${lesson.title}</h4>
+                        ${lesson.freePreview ? '<span class="tag" style="font-size: 0.625rem; background: var(--success-dim); border-color: var(--success); color: var(--success);">Free Preview</span>' : ''}
+                      </div>
+                      <p style="font-size: 0.8125rem; color: var(--text-muted);">${lesson.description}</p>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 12px; color: var(--text-muted); font-size: 0.8125rem;">
+                      <span>${lesson.duration}</span>
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left: auto;"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                    </div>
+                  </a>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Accordion functionality
+      const accordionHeader = container.querySelector('.accordion-header');
+      const accordionContent = container.querySelector('.accordion-content');
+      const accordionItem = container.querySelector('.accordion-item');
+      const chevron = accordionHeader.querySelector('svg');
+
+      accordionHeader.addEventListener('click', () => {
+        const isOpen = accordionItem.classList.toggle('open');
+        if (isOpen) {
+          accordionContent.style.maxHeight = accordionContent.scrollHeight + 'px';
+          chevron.style.transform = 'rotate(180deg)';
+        } else {
+          accordionContent.style.maxHeight = '0';
+          chevron.style.transform = 'rotate(0deg)';
+        }
+      });
+
+      // Open by default
+      accordionItem.classList.add('open');
+      accordionContent.style.maxHeight = accordionContent.scrollHeight + 'px';
+      chevron.style.transform = 'rotate(180deg)';
+    }
+
+    async function checkEnrollmentStatus(courseId) {
+      const token = sessionStorage.getItem('auth_token') || localStorage.getItem('auth_token');
+      if (!token) {
+        updateEnrollmentUI(false);
+        return;
+      }
+
+      try {
+        const res = await fetch(`/api/my-courses`, {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const data = await res.json();
+        if (res.ok) {
+          const enrollment = (data.data || []).find(e => e.courseId === courseId);
+          isEnrolled = !!enrollment;
+          updateEnrollmentUI(isEnrolled, enrollment);
+        } else {
+          updateEnrollmentUI(false);
+        }
+      } catch (err) {
+        console.error('Enrollment check failed:', err);
+        updateEnrollmentUI(false);
+      }
+    }
+
+    function updateEnrollmentUI(enrolled, enrollment = null) {
+      const enrollBtn = document.getElementById('enrollBtn');
+      const freeEnrollBtn = document.getElementById('freeEnrollBtn');
+      const continueBtn = document.getElementById('continueLearningBtn');
+      const loginPrompt = document.getElementById('loginPrompt');
+
+      if (enrolled) {
+        enrollBtn.style.display = 'none';
+        freeEnrollBtn.style.display = 'none';
+        continueBtn.style.display = 'flex';
+        loginPrompt.style.display = 'none';
+        continueBtn.href = `/course/${currentCourse.id}/learn`;
+      } else {
+        const token = sessionStorage.getItem('auth_token') || localStorage.getItem('auth_token');
+        if (!token) {
+          enrollBtn.style.display = 'none';
+          freeEnrollBtn.style.display = 'none';
+          continueBtn.style.display = 'none';
+          loginPrompt.style.display = 'block';
+        } else {
+          loginPrompt.style.display = 'none';
+          if (currentCourse.price === 0) {
+            enrollBtn.style.display = 'none';
+            freeEnrollBtn.style.display = 'flex';
+            freeEnrollBtn.onclick = () => handleFreeEnroll();
+          } else {
+            freeEnrollBtn.style.display = 'none';
+            enrollBtn.style.display = 'flex';
+            enrollBtn.disabled = false;
+            enrollBtn.onclick = () => handleEnroll();
+          }
+        }
+      }
+    }
+
+    async function handleEnroll() {
+      if (!currentCourse) return;
+
+      const btn = document.getElementById('enrollBtn');
+      const btnText = btn.querySelector('.btn-text');
+      const btnLoading = btn.querySelector('.btn-loading');
+
+      btn.disabled = true;
+      btnText.style.display = 'none';
+      btnLoading.style.display = 'inline-flex';
+
+      try {
+        const token = sessionStorage.getItem('auth_token') || localStorage.getItem('auth_token');
+        const res = await fetch(`/api/enroll/${currentCourse.id}`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          }
+        });
+        const data = await res.json();
+
+        if (res.ok) {
+          openRazorpayCheckout(data.data);
+        } else {
+          State.showToast('Enrollment Failed', data.meta?.message || 'Could not create order', 'error');
+          btn.disabled = false;
+          btnText.style.display = 'inline';
+          btnLoading.style.display = 'none';
+        }
+      } catch (err) {
+        console.error('Enrollment error:', err);
+        State.showToast('Error', 'Failed to process enrollment', 'error');
+        btn.disabled = false;
+        btnText.style.display = 'inline';
+        btnLoading.style.display = 'none';
+      }
+    }
+
+    async function handleFreeEnroll() {
+      if (!currentCourse) return;
+
+      const btn = document.getElementById('freeEnrollBtn');
+      const originalText = btn.innerHTML;
+      btn.innerHTML = '<span class="loading-spinner" style="width:20px;height:20px;"></span> Enrolling...';
+      btn.disabled = true;
+
+      try {
+        const token = sessionStorage.getItem('auth_token') || localStorage.getItem('auth_token');
+        const res = await fetch(`/api/enroll/${currentCourse.id}`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          }
+        });
+        const data = await res.json();
+
+        if (res.ok) {
+          State.showToast('Success!', 'Enrolled in course for free.', 'success');
+          setTimeout(() => window.location.href = '/dashboard', 1500);
+        } else {
+          if (res.status === 409) {
+            State.showToast('Already Enrolled', 'You are already enrolled in this course.', 'info');
+            setTimeout(() => window.location.href = '/dashboard', 1500);
+          } else {
+            State.showToast('Enrollment Failed', data.meta?.message || 'Could not enroll', 'error');
+          }
+          btn.innerHTML = originalText;
+          btn.disabled = false;
+        }
+      } catch (err) {
+        console.error('Free enrollment error:', err);
+        State.showToast('Error', 'Failed to process enrollment', 'error');
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+      }
+    }
+
+    function openRazorpayCheckout(orderData) {
+      const options = {
+        key: orderData.keyId,
+        amount: orderData.amount,
+        currency: orderData.currency,
+        name: 'CyberSec Academy',
+        description: orderData.course.title,
+        order_id: orderData.razorpayOrderId,
+        handler: async function(response) {
+          await verifyPayment(response, orderData.orderId);
+        },
+        prefill: {
+          name: State.user?.name || '',
+          email: State.user?.email || ''
+        },
+        theme: { color: '#00ff41' },
+        modal: {
+          ondismiss: function() {
+            State.showToast('Payment Cancelled', 'You can retry anytime from the course page.', 'warning');
+            const btn = document.getElementById('enrollBtn');
+            const btnText = btn.querySelector('.btn-text');
+            const btnLoading = btn.querySelector('.btn-loading');
+            btn.disabled = false;
+            btnText.style.display = 'inline';
+            btnLoading.style.display = 'none';
+          }
+        }
+      };
+
+      const rzp = new Razorpay(options);
+      rzp.open();
+    }
+
+    async function verifyPayment(response, orderId) {
+      try {
+        const token = sessionStorage.getItem('auth_token') || localStorage.getItem('auth_token');
+        const res = await fetch('/api/payment/verify', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
+          body: JSON.stringify({
+            razorpay_order_id: response.razorpay_order_id,
+            razorpay_payment_id: response.razorpay_payment_id,
+            razorpay_signature: response.razorpay_signature,
+            orderId: orderId
+          })
+        });
+        const data = await res.json();
+
+        if (res.ok) {
+          State.showToast('Payment Successful!', 'You are now enrolled in the course.', 'success');
+          setTimeout(() => window.location.href = '/dashboard', 1500);
+        } else {
+          State.showToast('Verification Failed', data.meta?.message || 'Payment verification failed', 'error');
+          const btn = document.getElementById('enrollBtn');
+          const btnText = btn.querySelector('.btn-text');
+          const btnLoading = btn.querySelector('.btn-loading');
+          btn.disabled = false;
+          btnText.style.display = 'inline';
+          btnLoading.style.display = 'none';
+        }
+      } catch (err) {
+        console.error('Payment verification error:', err);
+        State.showToast('Error', 'Failed to verify payment', 'error');
+      }
+    }
+
+    // Tab functionality
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tabId = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        document.querySelectorAll('.tab-panel').forEach(p => p.style.display = 'none');
+
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        document.getElementById(tabId).style.display = 'block';
+      });
+    });
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+      loadCourse();
+    });
+  </script>
+</body>
+</html>

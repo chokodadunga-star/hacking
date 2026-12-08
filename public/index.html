@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ethical Hacking Mastery — 3D Premium Experience</title>
+  <meta name="description" content="Learn ethical hacking from scratch — 10 modules, lifetime access, certificate. Immersive 3D experience.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+
+  <!-- Scroll progress bar (thin green line at the very top) -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Subtle film scanline overlay -->
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <!-- ============ NAV ============ -->
+  <nav>
+    <div class="nav-logo">
+      <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      <span>Inverse<span style="opacity:0.5">Store</span></span>
+    </div>
+    <div class="nav-links">
+      <a href="#curriculum">Curriculum</a>
+      <a href="#instructor">Instructor</a>
+      <a href="#faq">FAQ</a>
+      <a href="#pricing" class="nav-cta">Enroll Now</a>
+    </div>
+    <button class="nav-toggle" id="navToggle">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ============ HERO SECTION (3D network) ============ -->
+  <section id="hero" class="hero-section">
+    <canvas id="hero-canvas" class="hero-canvas"></canvas>
+    <div class="hero-overlay">
+      <div class="hero-content">
+        <div class="hero-badge"><div class="pulse-dot"></div>BATCH 01 — ADMISSIONS OPEN</div>
+        <h1 class="hero-title">Hack Ethically.<br><span class="accent" data-text="Defend Fearlessly.">Defend Fearlessly.</span></h1>
+        <p class="hero-sub">A complete, beginner-friendly ethical hacking course. 10 hands-on modules, real lab environments.</p>
+        <div class="hero-cta-group">
+          <a href="#pricing" class="btn-primary">Enroll Now — ₹4,999</a>
+          <a href="#curriculum" class="btn-secondary">View Curriculum ↓</a>
+        </div>
+      </div>
+
+      <!-- ★ Live auto-typing terminal — the lines it types are in script.js (search: "terminal") -->
+      <div class="hero-terminal" aria-hidden="true">
+        <div class="terminal-window">
+          <div class="terminal-bar">
+            <span class="t-dot red"></span><span class="t-dot yellow"></span><span class="t-dot green"></span>
+            <span class="terminal-title">student@inversestore: ~/lab</span>
+          </div>
+          <div class="terminal-body" id="terminalBody"></div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll-indicator">
+      <div class="scroll-follow-mouse">↓</div>
+      <span>Scroll to begin your journey</span>
+    </div>
+  </section>
+
+  <!-- ============ TOOLS TICKER (scrolling strip) ============ -->
+  <div class="tools-ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>NMAP</span><i>◆</i><span>WIRESHARK</span><i>◆</i><span>BURP SUITE</span><i>◆</i><span>METASPLOIT</span><i>◆</i><span>KALI LINUX</span><i>◆</i><span>OSINT</span><i>◆</i><span>JOHN THE RIPPER</span><i>◆</i><span>AIRCRACK-NG</span><i>◆</i><span>SQLMAP</span><i>◆</i><span>HYDRA</span><i>◆</i><span>OWASP ZAP</span><i>◆</i><span>NIKTO</span><i>◆</i><span>SHODAN</span><i>◆</i><span>FFUF</span><i>◆</i>
+      <span>NMAP</span><i>◆</i><span>WIRESHARK</span><i>◆</i><span>BURP SUITE</span><i>◆</i><span>METASPLOIT</span><i>◆</i><span>KALI LINUX</span><i>◆</i><span>OSINT</span><i>◆</i><span>JOHN THE RIPPER</span><i>◆</i><span>AIRCRACK-NG</span><i>◆</i><span>SQLMAP</span><i>◆</i><span>HYDRA</span><i>◆</i><span>OWASP ZAP</span><i>◆</i><span>NIKTO</span><i>◆</i><span>SHODAN</span><i>◆</i><span>FFUF</span><i>◆</i>
+    </div>
+  </div>
+
+  <!-- ============ STATS (parallax) ============ -->
+  <section id="stats" class="parallax-section">
+    <div class="stat-item"><div class="stat-value" data-count="10">0</div><div class="stat-label">Modules</div></div>
+    <div class="stat-item"><div class="stat-value" data-count="40">0</div><div class="stat-label">+ Hours of Content</div></div>
+    <div class="stat-item"><div class="stat-value" data-count="25">0</div><div class="stat-label">+ Hands-on Labs</div></div>
+    <div class="stat-item"><div class="stat-value" data-count="100">0</div><div class="stat-label">% Ethical &amp; Legal</div></div>
+  </section>
+
+  <!-- ============ ETHOS (3D constellation) ============ -->
+  <section id="ethos" class="constellation-section">
+    <div class="constellation-canvas-container">
+      <canvas id="ethos-canvas"></canvas>
+    </div>
+    <div class="section-content">
+      <span class="section-label">why this course</span>
+      <h2 class="section-title">Not just how to hack.<br>How to <span style="color:var(--primary)">think</span> like a defender.</h2>
+      <p class="section-sub">Most courses teach tricks. This one teaches the discipline behind them — the same principles professional penetration testers and security researchers use every day.</p>
+      <div class="ethos-grid">
+        <div class="ethos-card reveal-card">
+          <div class="card-icon">🛡️</div>
+          <h3>100% Ethical Framework</h3>
+          <p>Every technique is taught inside legal boundaries — authorized labs, written permissions, responsible disclosure.</p>
+        </div>
+        <div class="ethos-card reveal-card">
+          <div class="card-icon">🖥️</div>
+          <h3>Learn by Doing</h3>
+          <p>No passive videos. You build your own hacking lab in Module 1 and attack real (safe) targets from Module 2 onward.</p>
+        </div>
+        <div class="ethos-card reveal-card">
+          <div class="card-icon">📜</div>
+          <h3>Career-Ready Skills</h3>
+          <p>The syllabus maps to industry certifications (CEH, CompTIA Security+) and real junior pentester job roles.</p>
+        </div>
+        <div class="ethos-card reveal-card">
+          <div class="card-icon">🤝</div>
+          <h3>Community &amp; Support</h3>
+          <p>Stuck on a lab? WhatsApp support and a private student group mean you're never hacking alone.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CURRICULUM (3D floating cards + expandable topics) ============ -->
+  <section id="curriculum" class="curriculum-section">
+    <div class="section-content reveal-content">
+      <span class="section-label">curriculum</span>
+      <h2 class="section-title">10 modules. Zero to job-ready.</h2>
+      <p class="section-sub">Each module builds on the last. Watch recorded lessons anytime, then apply them in hands-on labs. Tap "+ TOPICS" on any card to see what's inside.</p>
+      <div class="modules-grid">
+        <div class="module-card reveal-card"><span class="module-num">MODULE 01</span><h3 class="module-title">Foundations &amp; The Hacker Mindset</h3><p class="module-desc">How the internet works, cyber law &amp; ethics in India, set up lab with Kali Linux &amp; VirtualBox.</p><button class="module-toggle" aria-expanded="false">+ TOPICS</button><div class="module-topics"><ul><li>Cyber law &amp; ethics — IT Act, 2000</li><li>Build your Kali Linux + VirtualBox lab</li><li>Hacker mindset &amp; key terminology</li></ul></div></div>
+        <div class="module-card reveal-card"><span class="module-num">MODULE 02</span><h3 class="module-title">Linux Mastery &amp; Command Line</h3><p class="module-desc">File systems, permissions, networking commands, bash scripting — attacker and defender home turf.</p><button class="module-toggle" aria-expanded="false">+ TOPICS</button><div class="module-topics"><ul><li>Users, groups &amp; file permissions</li><li>Essential networking commands</li><li>Bash scripting fundamentals</li></ul></div></div>
+        <div class="module-card reveal-card"><span class="module-num">MODULE 03</span><h3 class="module-title">Networking &amp; Traffic Analysis</h3><p class="module-desc">TCP/IP deep-dive, packet sniffing with Wireshark — what attackers see and defenders must watch.</p><button class="module-toggle" aria-expanded="false">+ TOPICS</button><div class="module-topics"><ul><li>TCP/IP deep-dive &amp; the OSI model</li><li>Packet analysis with Wireshark</li><li>Ports, protocols &amp; services</li></ul></div></div>
+        <div class="module-card reveal-card"><span class="module-num">MODULE 04</span><h3 class="module-title">Information Gathering (OSINT)</h3><p class="module-desc">Reconnaissance the legal way — passive footprinting, Google dorking, OSINT is 80% of real engagements.</p><button class="module-toggle" aria-expanded="false">+ TOPICS</button><div class="module-topics"><ul><li>Passive footprinting techniques</li><li>Google dorking &amp; public records</li><li>Building a target profile (legally)</li></ul></div></div>
+        <div class="module-card reveal-card"><span class="module-num">MODULE 05</span><h3 class="module-title">Scanning &amp; Enumeration</h3><p class="module-desc">Nmap mastery, vulnerability scanning, service enumeration — map the attack surface with permission.</p><button class="module-toggle" aria-expanded="false">+ TOPICS</button><div class="module-topics"><ul><li>Nmap deep-dive &amp; scan types</li><li>Vulnerability scanning basics</li><li>Service &amp; version enumeration</li></ul></div></div>
+        <div class="module-card reveal-card"><span class="module-num">MODULE 06</span><h3 class="module-title">System Hacking (Lab-Only)</h3><p class="module-desc">Password attacks, privilege escalation, post-exploitation — exclusively against your own lab machines.</p><button class="module-toggle" aria-expanded="false">+ TOPICS</button><div class="module-topics"><ul><li>Password attack techniques (lab-only)</li><li>Linux &amp; Windows privilege escalation</li><li>Post-exploitation &amp; disclosure ethics</li></ul></div></div>
+        <div class="module-card reveal-card"><span class="module-num">MODULE 07</span><h3 class="module-title">Web Application Security</h3><p class="module-desc">OWASP Top 10 hands-on: SQL injection, XSS, broken auth — on deliberately vulnerable practice apps.</p><button class="module-toggle" aria-expanded="false">+ TOPICS</button><div class="module-topics"><ul><li>OWASP Top 10 walkthrough</li><li>SQL injection &amp; XSS labs</li><li>Broken authentication &amp; sessions</li></ul></div></div>
+        <div class="module-card reveal-card"><span class="module-num">MODULE 08</span><h3 class="module-title">Wireless &amp; Network Attacks</h3><p class="module-desc">WiFi security fundamentals, handshake capture on your own router, harden wireless networks.</p><button class="module-toggle" aria-expanded="false">+ TOPICS</button><div class="module-topics"><ul><li>WiFi encryption (WEP → WPA3)</li><li>Handshake capture on your own router</li><li>Hardening wireless networks</li></ul></div></div>
+        <div class="module-card reveal-card"><span class="module-num">MODULE 09</span><h3 class="module-title">Defensive Security &amp; Blue Team</h3><p class="module-desc">Log analysis, intrusion detection, incident response basics — because defenders need depth knowledge.</p><button class="module-toggle" aria-expanded="false">+ TOPICS</button><div class="module-topics"><ul><li>Reading &amp; analyzing logs</li><li>Intrusion detection systems (IDS)</li><li>Incident response fundamentals</li></ul></div></div>
+        <div class="module-card reveal-card"><span class="module-num">MODULE 10</span><h3 class="module-title">Capstone &amp; Career Path</h3><p class="module-desc">Full mock penetration test with report writing, bug bounty intro, certifications roadmap, job interview prep.</p><button class="module-toggle" aria-expanded="false">+ TOPICS</button><div class="module-topics"><ul><li>Full mock penetration test</li><li>Professional report writing</li><li>Bug bounty &amp; certification roadmap</li></ul></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ INSTRUCTOR ============ -->
+  <section id="instructor">
+    <div class="section-content reveal-content">
+      <span class="section-label">your instructor</span>
+      <h2 class="section-title">Learn from someone who does this for real.</h2>
+      <div class="instructor-card reveal-card">
+        <div class="instructor-avatar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <div class="instructor-info">
+          <h3>[Your Name] <span class="instructor-badge">CEH Certified</span></h3>
+          <p class="instructor-title">Ethical Hacker &amp; Security Researcher</p>
+          <p class="instructor-bio">[Edit bio later — 2-3 lines about certificates, experience, achievements.]</p>
+          <div class="instructor-stats">
+            <div><strong>50+</strong><span>Vulnerabilities Disclosed</span></div>
+            <div><strong>500+</strong><span>Students Mentored</span></div>
+            <div><strong>3+</strong><span>Years Experience</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIALS ============ -->
+  <section id="testimonials">
+    <div class="section-content reveal-content">
+      <span class="section-label">student reviews</span>
+      <h2 class="section-title">4.9/5 from early students.</h2>
+      <div class="testimonials-grid">
+        <div class="testimonial reveal-card"><p class="stars">★★★★★</p><p>"I went from knowing nothing to running my first full lab pentest in 6 weeks. The ethics-first teaching made my parents support this career choice."</p><div class="testimonial-author"><strong>[Student Name]</strong><span>Batch 0 Student</span></div></div>
+        <div class="testimonial reveal-card"><p class="stars">★★★★★</p><p>"The WhatsApp support is unreal. Posted a doubt at 11pm, got a voice note explanation by morning. Labs are genuinely hands-on."</p><div class="testimonial-author"><strong>[Student Name]</strong><span>Batch 0 Student</span></div></div>
+        <div class="testimonial reveal-card"><p class="stars">★★★★★</p><p>"Clear, structured, and legal. Other free content confused me on what's allowed. This course draws the lines perfectly."</p><div class="testimonial-author"><strong>[Student Name]</strong><span>Batch 0 Student</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRICING ============ -->
+  <section id="pricing">
+    <div class="section-content reveal-content">
+      <span class="section-label">enrollment</span>
+      <h2 class="section-title">One payment. Lifetime access.</h2>
+      <p class="section-sub">No subscriptions. No hidden fees. Pay once, keep the course forever.</p>
+      <div class="pricing-card reveal-card">
+        <div class="pricing-ribbon">50% OFF EARLY BIRD</div>
+        <h3>Ethical Hacking Mastery</h3>
+        <div class="pricing-price"><span class="currency">₹</span><span class="price-num">4,999</span></div>
+        <p class="pricing-note">Lifetime access · Certificate included</p>
+
+        <!-- ★ Countdown — set the end date in script.js (search: "OFFER_ENDS") -->
+        <div class="offer-timer">
+          <span class="offer-timer-label">⏳ EARLY BIRD 50% ENDS IN</span>
+          <div class="timer-boxes">
+            <div class="timer-box"><strong id="tDays">00</strong><span>DAYS</span></div>
+            <div class="timer-box"><strong id="tHours">00</strong><span>HOURS</span></div>
+            <div class="timer-box"><strong id="tMins">00</strong><span>MINS</span></div>
+            <div class="timer-box"><strong id="tSecs">00</strong><span>SECS</span></div>
+          </div>
+        </div>
+
+        <!-- ★ Seats bar — edit the numbers + the width % below as seats fill -->
+        <div class="seats-bar">
+          <div class="seats-text"><span>BATCH 01 — SEATS FILLING FAST</span><span><strong>43</strong>/50 CLAIMED</span></div>
+          <div class="seats-track"><div class="seats-fill" style="width: 86%"></div></div>
+        </div>
+
+        <ul class="pricing-features">
+          <li>✓ 10 modules · 40+ hours recorded</li>
+          <li>✓ 25+ hands-on lab exercises</li>
+          <li>✓ Completion certificate</li>
+          <li>✓ WhatsApp doubt support</li>
+          <li>✓ Student community</li>
+        </ul>
+        <button class="btn-primary enroll-btn" id="enrollBtn">Enroll Now — ₹4,999</button>
+        <div class="payment-badges">
+          <span>🔐 Secure via Razorpay</span>
+          <span>UPI · Cards · NetBanking · Wallets</span>
+        </div>
+        <p class="pricing-guarantee">🛡️ 7-day refund guarantee if it's not for you</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section id="faq">
+    <div class="section-content reveal-content">
+      <span class="section-label">faq</span>
+      <h2 class="section-title">Questions. Answered.</h2>
+      <div class="faq-list">
+        <details class="faq-item"><summary>Is this legal? Will I get in trouble?</summary><p>100% legal. Every technique is taught on lab machines you own. We dedicate Module 1 to India’s IT Act and what’s legal vs. illegal.</p></details>
+        <details class="faq-item"><summary>I'm a complete beginner. Can I keep up?</summary><p>Yes. The course assumes zero knowledge. If you can use a computer, you can do this.</p></details>
+        <details class="faq-item"><summary>How long do I have access?</summary><p>Lifetime. Pay once, keep the course forever — including all future updates.</p></details>
+        <details class="faq-item"><summary>Do I get a certificate?</summary><p>Yes. Complete all 10 modules and the capstone to receive your certificate.</p></details>
+        <details class="faq-item"><summary>What if I don't like the course?</summary><p>7-day money-back guarantee. Message us on WhatsApp and we refund you — no questions.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FINAL CTA ============ -->
+  <section id="final-cta">
+    <div class="section-content reveal-content">
+      <h2 class="section-title">Your first hack is clicking this button.</h2>
+      <p class="section-sub">Join the batch, build the skill, do it ethically.</p>
+      <a href="#pricing" class="btn-primary">Enroll Now — ₹4,999</a>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-brand">
+        <div class="nav-logo"><svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg><span>Inverse<span style="opacity:0.5">Store</span></span></div>
+        <p>Teaching ethical hacking the right way — legal, hands-on, career-focused.</p>
+      </div>
+      <div class="footer-links">
+        <div><h4>Course</h4><a href="#curriculum">Curriculum</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+        <div><h4>Legal</h4><a href="#">Terms of Service</a><a href="#">Refund Policy</a><a href="#">Privacy Policy</a></div>
+        <div><h4>Contact</h4><a href="#">WhatsApp</a><a href="#">Instagram</a><a href="#">Email</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 InverseStore. All rights reserved.</p>
+      <p class="footer-disclaimer">⚠️ Educational purposes only. Unauthorized access is illegal under the IT Act, 2000.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

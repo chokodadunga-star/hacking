@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Browse all ethical hacking courses at CyberSec Academy. Filter by category, level, and price. Learn penetration testing, web security, network security, malware analysis, and bug bounty hunting.">
+  <title>Courses | CyberSec Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="header" id="header">
+    <nav class="nav">
+      <a class="nav-logo" href="/">
+        <span class="logo-icon">CS</span>
+        <span>CyberSec Academy</span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a class="nav-link" href="/courses">Courses</a></li>
+        <li><a class="nav-link" href="/courses?category=Fundamentals">Fundamentals</a></li>
+        <li><a class="nav-link" href="/courses?category=Web Security">Web Security</a></li>
+        <li><a class="nav-link" href="/courses?category=Network Security">Network Security</a></li>
+        <li><a class="nav-link" href="/courses?category=Malware Analysis">Malware</a></li>
+        <li><a class="nav-link" href="/courses?category=Bug Bounty">Bug Bounty</a></li>
+
+        <li><a class="nav-link btn btn-primary nav-cta" href="/login" data-auth="guest">Login</a></li>
+        <li><a class="nav-link btn btn-secondary nav-cta" href="/register" data-auth="guest">Register</a></li>
+        <li><a class="nav-link btn btn-primary nav-cta" href="/dashboard" data-auth="required" style="display:none;">Dashboard</a></li>
+        <li><a class="nav-link btn btn-secondary nav-cta" href="#" data-action="logout" data-auth="required" style="display:none;">Logout</a></li>
+        <li><a class="nav-link btn btn-outline nav-cta" href="/admin" data-auth="admin" style="display:none;">Admin</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Page Header -->
+    <section class="page-header" style="padding: 120px 0 60px; background: var(--bg-secondary); border-bottom: 1px solid var(--border-dim);">
+      <div class="container">
+        <div style="max-width: 800px;">
+          <nav class="breadcrumb" style="display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 0.875rem; color: var(--text-muted); margin-bottom: 16px;">
+            <a href="/" style="color: var(--text-muted); transition: color var(--transition-fast);" onmouseover="this.style.color='var(--accent-primary)'" onmouseout="this.style.color='var(--text-muted)'">Home</a>
+            <span style="color: var(--text-dim);">/</span>
+            <span style="color: var(--accent-primary);">Courses</span>
+          </nav>
+          <h1 class="page-title" style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; margin-bottom: 12px; font-family: var(--font-ui);">All Courses</h1>
+          <p class="page-sub" style="font-size: 1.125rem; color: var(--text-secondary);">Choose your path. Master the craft. <span class="mono" id="course-count">Loading...</span> courses available.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Courses Section with Filters -->
+    <section class="section" style="padding: 60px 0 100px;">
+      <div class="container">
+        <div style="display: grid; grid-template-columns: 280px 1fr; gap: 40px;">
+          <!-- Sidebar Filters -->
+          <aside class="filters-sidebar" style="position: sticky; top: 100px; height: fit-content;">
+            <div class="card" style="padding: 24px;">
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border-dim);">
+                <h3 style="font-size: 1rem; font-weight: 700; font-family: var(--font-ui);">Filters</h3>
+                <button class="btn btn-ghost btn-sm" id="clearFilters" style="display: none;">Clear All</button>
+              </div>
+
+              <!-- Category Filter -->
+              <div class="filter-group" style="margin-bottom: 24px;">
+                <label class="filter-label" style="display: block; font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 12px;">Category</label>
+                <div id="categoryFilters" style="display: flex; flex-direction: column; gap: 8px;"></div>
+              </div>
+
+              <!-- Level Filter -->
+              <div class="filter-group" style="margin-bottom: 24px;">
+                <label class="filter-label" style="display: block; font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 12px;">Level</label>
+                <div id="levelFilters" style="display: flex; flex-direction: column; gap: 8px;"></div>
+              </div>
+
+              <!-- Price Filter -->
+              <div class="filter-group" style="margin-bottom: 24px;">
+                <label class="filter-label" style="display: block; font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 12px;">Price</label>
+                <div id="priceFilters" style="display: flex; flex-direction: column; gap: 8px;"></div>
+              </div>
+
+              <!-- Sort -->
+              <div class="filter-group">
+                <label class="filter-label" style="display: block; font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 12px;">Sort By</label>
+                <select id="sortSelect" class="form-input" style="width: 100%;">
+                  <option value="featured">Featured First</option>
+                  <option value="price-asc">Price: Low to High</option>
+                  <option value="price-desc">Price: High to Low</option>
+                  <option value="newest">Newest First</option>
+                  <option value="popular">Most Popular</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Mobile Filter Toggle -->
+            <button class="btn btn-primary" id="mobileFilterToggle" style="width: 100%; margin-top: 16px; display: none;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 8px;"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg>
+              Filters
+            </button>
+          </aside>
+
+          <!-- Courses Grid -->
+          <div class="courses-main">
+            <div class="courses-toolbar" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 24px; padding: 16px; background: var(--bg-card); border: 1px solid var(--border-dim); border-radius: var(--radius-md);">
+              <div class="toolbar-info" style="font-family: var(--font-mono); font-size: 0.875rem; color: var(--text-secondary);">
+                Showing <span id="showingCount" class="mono">0</span> of <span id="totalCount" class="mono">0</span> courses
+              </div>
+              <div class="toolbar-view" style="display: flex; gap: 8px;">
+                <button class="btn btn-ghost btn-sm active" data-view="grid" aria-label="Grid view"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg></button>
+                <button class="btn btn-ghost btn-sm" data-view="list" aria-label="List view"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+              </div>
+            </div>
+
+            <div id="coursesGrid" class="courses-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 24px;"></div>
+
+            <div id="noCourses" style="display: none; text-align: center; padding: 60px 20px; color: var(--text-muted);">
+              <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin-bottom: 16px; opacity: 0.5;"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <h3 style="font-size: 1.25rem; margin-bottom: 8px;">No courses found</h3>
+              <p style="margin-bottom: 24px;">Try adjusting your filters or <button class="btn btn-link" id="resetFilters">clear all filters</button></p>
+            </div>
+
+            <!-- Pagination -->
+            <div id="pagination" class="pagination" style="display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 40px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>CyberSec Academy</h3>
+          <p>Ethical hacking education for the next generation of security professionals.</p>
+        </div>
+        <div class="footer-col"><h4>Courses</h4><a href="/courses?category=Fundamentals">Fundamentals</a><a href="/courses?category=Web Security">Web Security</a><a href="/courses?category=Network Security">Network Security</a><a href="/courses?category=Malware Analysis">Malware Analysis</a><a href="/courses?category=Bug Bounty">Bug Bounty</a></div>
+        <div class="footer-col"><h4>Resources</h4><a href="#">Blog</a><a href="#">Documentation</a><a href="#">Community</a><a href="#">CTF Challenges</a></div>
+        <div class="footer-col"><h4>Company</h4><a href="#">About Us</a><a href="#">Instructors</a><a href="#">Careers</a><a href="#">Contact</a></div>
+      </div>
+      <div class="footer-bottom"><p>© 2025 CyberSec Academy. All rights reserved.</p></div>
+    </div>
+  </footer>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="/js/app.js"></script>
+  <script>
+    // Courses page logic
+    let allCourses = [];
+    let filteredCourses = [];
+    let currentPage = 1;
+    const coursesPerPage = 9;
+    let activeFilters = {
+      categories: [],
+      levels: [],
+      price: 'all'
+    };
+    let currentView = 'grid';
+    let currentSort = 'featured';
+
+    // Category and level options
+    const categoryOptions = ['Fundamentals', 'Web Security', 'Network Security', 'Malware Analysis', 'Bug Bounty'];
+    const levelOptions = ['Beginner', 'Intermediate', 'Advanced'];
+    const priceOptions = [
+      { value: 'all', label: 'All Prices' },
+      { value: 'free', label: 'Free' },
+      { value: 'paid', label: 'Paid' },
+      { value: 'under-3000', label: 'Under ₹3,000' },
+      { value: '3000-6000', label: '₹3,000 - ₹6,000' },
+      { value: 'over-6000', label: 'Over ₹6,000' }
+    ];
+
+    async function loadCourses() {
+      try {
+        const res = await fetch('/api/courses');
+        const data = await res.json();
+        allCourses = data.data || [];
+        filteredCourses = [...allCourses];
+        renderFilters();
+        applyFilters();
+      } catch (err) {
+        console.error('Failed to load courses:', err);
+        document.getElementById('coursesGrid').innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 40px;">Failed to load courses. Please check if server is running.</p>';
+      }
+    }
+
+    function renderFilters() {
+      // Categories
+      const catContainer = document.getElementById('categoryFilters');
+      catContainer.innerHTML = categoryOptions.map(cat => {
+        const count = allCourses.filter(c => c.category === cat).length;
+        const isActive = activeFilters.categories.includes(cat);
+        return `
+          <label class="filter-checkbox ${isActive ? 'active' : ''}" data-category="${cat}">
+            <input type="checkbox" ${isActive ? 'checked' : ''} value="${cat}">
+            <span class="filter-label-text">${cat}</span>
+            <span class="filter-count mono">${count}</span>
+          </label>
+        `;
+      }).join('');
+
+      // Levels
+      const levelContainer = document.getElementById('levelFilters');
+      levelContainer.innerHTML = levelOptions.map(level => {
+        const count = allCourses.filter(c => c.level === level).length;
+        const isActive = activeFilters.levels.includes(level);
+        return `
+          <label class="filter-checkbox ${isActive ? 'active' : ''}" data-level="${level}">
+            <input type="checkbox" ${isActive ? 'checked' : ''} value="${level}">
+            <span class="filter-label-text">${level}</span>
+            <span class="filter-count mono">${count}</span>
+          </label>
+        `;
+      }).join('');
+
+      // Price
+      const priceContainer = document.getElementById('priceFilters');
+      priceContainer.innerHTML = priceOptions.map(opt => {
+        let count = 0;
+        if (opt.value === 'all') count = allCourses.length;
+        else if (opt.value === 'free') count = allCourses.filter(c => c.price === 0).length;
+        else if (opt.value === 'paid') count = allCourses.filter(c => c.price > 0).length;
+        else if (opt.value === 'under-3000') count = allCourses.filter(c => c.price > 0 && c.price < 3000).length;
+        else if (opt.value === '3000-6000') count = allCourses.filter(c => c.price >= 3000 && c.price <= 6000).length;
+        else if (opt.value === 'over-6000') count = allCourses.filter(c => c.price > 6000).length;
+
+        const isActive = activeFilters.price === opt.value;
+        return `
+          <label class="filter-radio ${isActive ? 'active' : ''}" data-price="${opt.value}">
+            <input type="radio" name="priceFilter" ${isActive ? 'checked' : ''} value="${opt.value}">
+            <span class="filter-label-text">${opt.label}</span>
+            <span class="filter-count mono">${count}</span>
+          </label>
+        `;
+      }).join('');
+
+      // Add event listeners
+      catContainer.querySelectorAll('.filter-checkbox').forEach(label => {
+        label.addEventListener('click', (e) => {
+          if (e.target.type === 'checkbox') return;
+          const checkbox = label.querySelector('input');
+          checkbox.checked = !checkbox.checked;
+          toggleCategory(checkbox.value, checkbox.checked);
+        });
+        label.querySelector('input').addEventListener('change', (e) => {
+          toggleCategory(e.target.value, e.target.checked);
+        });
+      });
+
+      levelContainer.querySelectorAll('.filter-checkbox').forEach(label => {
+        label.addEventListener('click', (e) => {
+          if (e.target.type === 'checkbox') return;
+          const checkbox = label.querySelector('input');
+          checkbox.checked = !checkbox.checked;
+          toggleLevel(checkbox.value, checkbox.checked);
+        });
+        label.querySelector('input').addEventListener('change', (e) => {
+          toggleLevel(e.target.value, e.target.checked);
+        });
+      });
+
+      priceContainer.querySelectorAll('.filter-radio').forEach(label => {
+        label.addEventListener('click', (e) => {
+          if (e.target.type === 'radio') return;
+          const radio = label.querySelector('input');
+          radio.checked = true;
+          setPriceFilter(radio.value);
+        });
+        label.querySelector('input').addEventListener('change', (e) => {
+          setPriceFilter(e.target.value);
+        });
+      });
+    }
+
+    function toggleCategory(category, checked) {
+      if (checked) {
+        activeFilters.categories.push(category);
+      } else {
+        activeFilters.categories = activeFilters.categories.filter(c => c !== category);
+      }
+      applyFilters();
+      updateFilterUI();
+    }
+
+    function toggleLevel(level, checked) {
+      if (checked) {
+        activeFilters.levels.push(level);
+      } else {
+        activeFilters.levels = activeFilters.levels.filter(l => l !== level);
+      }
+      applyFilters();
+      updateFilterUI();
+    }
+
+    function setPriceFilter(price) {
+      activeFilters.price = price;
+      applyFilters();
+      updateFilterUI();
+    }
+
+    function updateFilterUI() {
+      // Update active states
+      document.querySelectorAll('[data-category]').forEach(el => {
+        const cat = el.dataset.category;
+        el.classList.toggle('active', activeFilters.categories.includes(cat));
+        el.querySelector('input').checked = activeFilters.categories.includes(cat);
+      });
+      document.querySelectorAll('[data-level]').forEach(el => {
+        const level = el.dataset.level;
+        el.classList.toggle('active', activeFilters.levels.includes(level));
+        el.querySelector('input').checked = activeFilters.levels.includes(level);
+      });
+      document.querySelectorAll('[data-price]').forEach(el => {
+        const price = el.dataset.price;
+        el.classList.toggle('active', activeFilters.price === price);
+        el.querySelector('input').checked = activeFilters.price === price;
+      });
+
+      // Show/hide clear button
+      const hasFilters = activeFilters.categories.length > 0 || activeFilters.levels.length > 0 || activeFilters.price !== 'all';
+      document.getElementById('clearFilters').style.display = hasFilters ? 'inline-flex' : 'none';
+    }
+
+    function applyFilters() {
+      filteredCourses = allCourses.filter(course => {
+        // Category filter
+        if (activeFilters.categories.length > 0 && !activeFilters.categories.includes(course.category)) {
+          return false;
+        }
+        // Level filter
+        if (activeFilters.levels.length > 0 && !activeFilters.levels.includes(course.level)) {
+          return false;
+        }
+        // Price filter
+        switch (activeFilters.price) {
+          case 'free':
+            if (course.price !== 0) return false;
+            break;
+          case 'paid':
+            if (course.price === 0) return false;
+            break;
+          case 'under-3000':
+            if (course.price === 0 || course.price >= 3000) return false;
+            break;
+          case '3000-6000':
+            if (course.price < 3000 || course.price > 6000) return false;
+            break;
+          case 'over-6000':
+            if (course.price <= 6000) return false;
+            break;
+        }
+        return true;
+      });
+
+      // Sort
+      sortCourses(filteredCourses, currentSort);
+
+      // Reset to page 1
+      currentPage = 1;
+      renderCourses();
+      renderPagination();
+      updateCounts();
+    }
+
+    function sortCourses(courses, sortBy) {
+      switch (sortBy) {
+        case 'price-asc':
+          courses.sort((a, b) => a.price - b.price);
+          break;
+        case 'price-desc':
+          courses.sort((a, b) => b.price - a.price);
+          break;
+        case 'newest':
+          courses.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+          break;
+        case 'popular':
+          courses.sort((a, b) => (b.enrollmentsCount || 0) - (a.enrollmentsCount || 0));
+          break;
+        case 'featured':
+        default:
+          courses.sort((a, b) => {
+            if (a.featured && !b.featured) return -1;
+            if (!a.featured && b.featured) return 1;
+            return new Date(b.createdAt) - new Date(a.createdAt);
+          });
+      }
+    }
+
+    function renderCourses() {
+      const grid = document.getElementById('coursesGrid');
+      const noCourses = document.getElementById('noCourses');
+      const start = (currentPage - 1) * coursesPerPage;
+      const end = start + coursesPerPage;
+      const pageCourses = filteredCourses.slice(start, end);
+
+      if (pageCourses.length === 0) {
+        grid.style.display = 'none';
+        noCourses.style.display = 'block';
+        return;
+      }
+
+      grid.style.display = currentView === 'grid' ? 'grid' : 'block';
+      grid.classList.toggle('list-view', currentView === 'list');
+      noCourses.style.display = 'none';
+
+      grid.innerHTML = pageCourses.map((course, index) => `
+        <article class="course-card card card-glow reveal-card ${currentView === 'list' ? 'list-item' : ''}" style="animation-delay: ${index * 50}ms;">
+          <img class="course-card-image" src="${course.thumbnail}" alt="${course.title}" loading="lazy">
+          <div class="course-card-content">
+            <div class="course-card-meta">
+              <span class="course-card-tag">${course.category}</span>
+              <span class="course-card-tag">${course.level}</span>
+              ${course.featured ? '<span class="course-card-tag" style="background: var(--warning-dim); border-color: var(--warning); color: var(--warning);">Featured</span>' : ''}
+            </div>
+            <h3 class="course-card-title">${course.title}</h3>
+            <p class="course-card-desc">${course.shortDescription}</p>
+            <div class="course-card-footer">
+              <div class="course-card-price">
+                <span class="price-current">${course.price === 0 ? 'Free' : '₹' + course.price.toLocaleString()}</span>
+                ${course.originalPrice && course.originalPrice > course.price ? `<span class="price-original">₹${course.originalPrice.toLocaleString()}</span>` : ''}
+              </div>
+              <span class="course-card-progress">${course.lessonsCount} lessons • ${course.duration}</span>
+            </div>
+            <div class="course-card-actions" style="display: flex; gap: 12px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border-dim);">
+              <a href="/course/${course.id}" class="btn btn-primary" style="flex: 1; text-align: center;">View Details</a>
+              ${course.price === 0 ?
+                `<button class="btn btn-secondary enroll-free-btn" data-course-id="${course.id}" style="flex: 1;">Enroll Free</button>` :
+                `<button class="btn btn-secondary enroll-btn" data-course-id="${course.id}" data-price="${course.price}" style="flex: 1;">Enroll Now</button>`
+              }
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      // Trigger reveal animations
+      grid.querySelectorAll('.reveal-card').forEach((el, i) => {
+        setTimeout(() => el.classList.add('visible'), i * 50);
+      });
+
+      // Add enroll button handlers
+      grid.querySelectorAll('.enroll-btn').forEach(btn => {
+        btn.addEventListener('click', handleEnrollClick);
+      });
+      grid.querySelectorAll('.enroll-free-btn').forEach(btn => {
+        btn.addEventListener('click', handleFreeEnrollClick);
+      });
+    }
+
+    function renderPagination() {
+      const pagination = document.getElementById('pagination');
+      const totalPages = Math.ceil(filteredCourses.length / coursesPerPage);
+
+      if (totalPages <= 1) {
+        pagination.innerHTML = '';
+        return;
+      }
+
+      let html = '';
+
+      // Previous
+      html += `<button class="btn btn-ghost btn-sm" ${currentPage === 1 ? 'disabled' : ''} data-page="${currentPage - 1}">Previous</button>`;
+
+      // Page numbers
+      const maxVisiblePages = 5;
+      let startPage = Math.max(1, currentPage - Math.floor(maxVisiblePages / 2));
+      let endPage = Math.min(totalPages, startPage + maxVisiblePages - 1);
+
+      if (endPage - startPage + 1 < maxVisiblePages) {
+        startPage = Math.max(1, endPage - maxVisiblePages + 1);
+      }
+
+      for (let i = startPage; i <= endPage; i++) {
+        html += `<button class="btn ${i === currentPage ? 'btn-primary' : 'btn-ghost'} btn-sm" data-page="${i}">${i}</button>`;
+      }
+
+      // Next
+      html += `<button class="btn btn-ghost btn-sm" ${currentPage === totalPages ? 'disabled' : ''} data-page="${currentPage + 1}">Next</button>`;
+
+      pagination.innerHTML = html;
+
+      pagination.querySelectorAll('button[data-page]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const page = parseInt(btn.dataset.page);
+          if (page >= 1 && page <= totalPages && page !== currentPage) {
+            currentPage = page;
+            renderCourses();
+            renderPagination();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        });
+      });
+    }
+
+    function updateCounts() {
+      document.getElementById('totalCount').textContent = allCourses.length;
+      document.getElementById('showingCount').textContent = filteredCourses.length;
+      document.getElementById('course-count').textContent = allCourses.length;
+    }
+
+    async function handleEnrollClick(e) {
+      const courseId = e.target.dataset.courseId;
+      const price = parseInt(e.target.dataset.price);
+
+      // Check if user is logged in
+      const token = sessionStorage.getItem('auth_token') || localStorage.getItem('auth_token');
+      if (!token) {
+        State.showToast('Login Required', 'Please log in to enroll in paid courses.', 'warning');
+        setTimeout(() => window.location.href = '/login', 1500);
+        return;
+      }
+
+      try {
+        const res = await fetch(`/api/enroll/${courseId}`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          }
+        });
+        const data = await res.json();
+
+        if (res.ok) {
+          // Open Razorpay checkout
+          openRazorpayCheckout(data.data);
+        } else {
+          State.showToast('Enrollment Failed', data.meta?.message || 'Could not create order', 'error');
+        }
+      } catch (err) {
+        console.error('Enrollment error:', err);
+        State.showToast('Error', 'Failed to process enrollment', 'error');
+      }
+    }
+
+    async function handleFreeEnrollClick(e) {
+      const courseId = e.target.dataset.courseId;
+
+      const token = sessionStorage.getItem('auth_token') || localStorage.getItem('auth_token');
+      if (!token) {
+        State.showToast('Login Required', 'Please log in to enroll.', 'warning');
+        setTimeout(() => window.location.href = '/login', 1500);
+        return;
+      }
+
+      try {
+        const res = await fetch(`/api/enroll/${courseId}`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          }
+        });
+        const data = await res.json();
+
+        if (res.ok) {
+          // For free courses, the order amount is 0, so we need to handle differently
+          // The server should handle free enrollments directly
+          if (data.data.amount === 0) {
+            State.showToast('Success!', 'Enrolled in course for free.', 'success');
+            setTimeout(() => window.location.href = '/dashboard', 1500);
+          } else {
+            openRazorpayCheckout(data.data);
+          }
+        } else {
+          if (res.status === 409) {
+            State.showToast('Already Enrolled', 'You are already enrolled in this course.', 'info');
+          } else {
+            State.showToast('Enrollment Failed', data.meta?.message || 'Could not enroll', 'error');
+          }
+        }
+      } catch (err) {
+        console.error('Free enrollment error:', err);
+        State.showToast('Error', 'Failed to process enrollment', 'error');
+      }
+    }
+
+    function openRazorpayCheckout(orderData) {
+      const options = {
+        key: orderData.keyId,
+        amount: orderData.amount,
+        currency: orderData.currency,
+        name: 'CyberSec Academy',
+        description: orderData.course.title,
+        order_id: orderData.razorpayOrderId,
+        handler: async function(response) {
+          await verifyPayment(response, orderData.orderId);
+        },
+        prefill: {
+          name: State.user?.name || '',
+          email: State.user?.email || ''
+        },
+        theme: {
+          color: '#00ff41'
+        },
+        modal: {
+          ondismiss: function() {
+            State.showToast('Payment Cancelled', 'You can retry anytime from your dashboard.', 'warning');
+          }
+        }
+      };
+
+      const rzp = new Razorpay(options);
+      rzp.open();
+    }
+
+    async function verifyPayment(response, orderId) {
+      try {
+        const res = await fetch('/api/payment/verify', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${sessionStorage.getItem('auth_token') || localStorage.getItem('auth_token')}`
+          },
+          body: JSON.stringify({
+            razorpay_order_id: response.razorpay_order_id,
+            razorpay_payment_id: response.razorpay_payment_id,
+            razorpay_signature: response.razorpay_signature,
+            orderId: orderId
+          })
+        });
+        const data = await res.json();
+
+        if (res.ok) {
+          State.showToast('Payment Successful!', 'You are now enrolled in the course.', 'success');
+          setTimeout(() => window.location.href = '/dashboard', 1500);
+        } else {
+          State.showToast('Verification Failed', data.meta?.message || 'Payment verification failed', 'error');
+        }
+      } catch (err) {
+        console.error('Payment verification error:', err);
+        State.showToast('Error', 'Failed to verify payment', 'error');
+      }
+    }
+
+    // View toggle
+    document.querySelectorAll('[data-view]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentView = btn.dataset.view;
+        document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === currentView));
+        renderCourses();
+      });
+    });
+
+    // Sort change
+    document.getElementById('sortSelect').addEventListener('change', (e) => {
+      currentSort = e.target.value;
+      applyFilters();
+    });
+
+    // Clear filters
+    document.getElementById('clearFilters').addEventListener('click', () => {
+      activeFilters = { categories: [], levels: [], price: 'all' };
+      document.getElementById('sortSelect').value = 'featured';
+      currentSort = 'featured';
+      renderFilters();
+      applyFilters();
+    });
+
+    // Reset filters from no results
+    document.getElementById('resetFilters')?.addEventListener('click', () => {
+      document.getElementById('clearFilters').click();
+    });
+
+    // Mobile filter toggle
+    const mobileFilterToggle = document.getElementById('mobileFilterToggle');
+    const filtersSidebar = document.querySelector('.filters-sidebar');
+    if (mobileFilterToggle && filtersSidebar) {
+      mobileFilterToggle.addEventListener('click', () => {
+        filtersSidebar.classList.toggle('open');
+      });
+    }
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+      loadCourses();
+
+      // Check for URL params
+      const urlParams = new URLSearchParams(window.location.search);
+      const category = urlParams.get('category');
+      if (category && categoryOptions.includes(category)) {
+        activeFilters.categories = [category];
+      }
+      const level = urlParams.get('level');
+      if (level && levelOptions.includes(level)) {
+        activeFilters.levels = [level];
+      }
+
+      // Small delay to ensure DOM is ready for filter rendering
+      setTimeout(() => {
+        renderFilters();
+        applyFilters();
+      }, 100);
+    });
+
+    // Add mobile sidebar styles
+    const style = document.createElement('style');
+    style.textContent = `
+      @media (max-width: 768px) {
+        .filters-sidebar { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; z-index: 1000; background: var(--bg-primary); transform: translateX(-100%); transition: transform 0.3s ease; overflow-y: auto; padding: 20px; }
+        .filters-sidebar.open { transform: translateX(0); }
+        .filters-sidebar .card { position: sticky; top: 0; }
+        #mobileFilterToggle { display: flex !important; }
+        .courses-toolbar { flex-direction: column; align-items: stretch; }
+        .toolbar-view { justify-content: flex-end; }
+      }
+      .filter-checkbox, .filter-radio { display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: var(--bg-tertiary); border: 1px solid var(--border-dim); border-radius: var(--radius-sm); cursor: pointer; transition: all var(--transition-fast); }
+      .filter-checkbox:hover, .filter-radio:hover { border-color: var(--border-secondary); background: var(--bg-card); }
+      .filter-checkbox.active, .filter-radio.active { border-color: var(--accent-primary); background: var(--accent-dim); }
+      .filter-checkbox input, .filter-radio input { accent-color: var(--accent-primary); }
+      .filter-label-text { flex: 1; font-size: 0.875rem; color: var(--text-primary); }
+      .filter-count { font-size: 0.75rem; color: var(--text-muted); }
+      .courses-grid.list-view { grid-template-columns: 1fr; }
+      .course-card.list-item { display: grid; grid-template-columns: 200px 1fr auto; gap: 24px; align-items: center; }
+      .course-card.list-item .course-card-image { width: 200px; height: 120px; border-radius: var(--radius-md); }
+      .course-card.list-item .course-card-content { padding: 0; }
+      .course-card.list-item .course-card-actions { flex-direction: row; margin-top: 0; padding-top: 0; border-top: none; }
+      .course-card.list-item .course-card-actions .btn { width: auto; min-width: 140px; }
+      @media (max-width: 640px) {
+        .course-card.list-item { grid-template-columns: 1fr; }
+        .course-card.list-item .course-card-image { width: 100%; height: 180px; }
+      }
+    `;
+    document.head.appendChild(style);
+  </script>
+</body>
+</html>

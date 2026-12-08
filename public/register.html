@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register | CyberSec Academy</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .register-container {
+      max-width: 500px;
+      margin: 100px auto;
+      padding: 60px;
+      background: rgba(0, 20, 40, 0.9);
+      border: 2px solid #00ff41;
+      border-radius: 8px;
+      box-shadow: 0 0 30px rgba(0, 255, 65, 0.3), inset 0 0 20px rgba(0, 255, 65, 0.1);
+    }
+
+    .register-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .register-header h1 {
+      font-size: 2rem;
+      color: #00ff41;
+      text-shadow: 0 0 10px #00ff41;
+      margin-bottom: 10px;
+    }
+
+    .register-header p {
+      color: #00ff41;
+      opacity: 0.7;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      color: #00ff41;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 14px;
+      background: rgba(0, 0, 0, 0.7);
+      border: 1px solid #00ff41;
+      color: #00ff41;
+      font-family: 'Courier New', monospace;
+      font-size: 1rem;
+      border-radius: 4px;
+      transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+      outline: none;
+      box-shadow: 0 0 15px rgba(0, 255, 65, 0.5);
+    }
+
+    .form-control::placeholder {
+      color: #00ff41;
+      opacity: 0.4;
+    }
+
+    .form-hint {
+      font-size: 0.75rem;
+      color: #00ff41;
+      opacity: 0.6;
+      margin-top: 5px;
+    }
+
+    .btn-register {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(135deg, #00ff41, #00cc33);
+      color: #000;
+      font-family: 'Courier New', monospace;
+      font-weight: bold;
+      font-size: 1rem;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+    }
+
+    .btn-register:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 20px rgba(0, 255, 65, 0.5);
+    }
+
+    .btn-register:active {
+      transform: translateY(0);
+    }
+
+    .register-footer {
+      margin-top: 25px;
+      text-align: center;
+      color: #00ff41;
+      opacity: 0.7;
+    }
+
+    .register-footer a {
+      color: #00ff41;
+      text-decoration: underline;
+      transition: opacity 0.3s ease;
+    }
+
+    .register-footer a:hover {
+      opacity: 1;
+    }
+
+    .scanlines {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.15),
+        rgba(0, 0, 0, 0.15) 1px,
+        transparent 1px,
+        transparent 2px
+      );
+    }
+
+    .crt-vignette {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      background: radial-gradient(
+        circle,
+        transparent 50%,
+        rgba(0, 0, 0, 0.4) 100%
+      );
+    }
+
+    .register-loader {
+      display: none;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .register-loader.active {
+      display: block;
+    }
+
+    .register-loader .spinner {
+      width: 50px;
+      height: 50px;
+      border: 3px solid rgba(0, 255, 65, 0.3);
+      border-top-color: #00ff41;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 15px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .register-error {
+      display: none;
+      background: rgba(255, 0, 50, 0.2);
+      border: 1px solid #ff0032;
+      color: #ff0032;
+      padding: 12px;
+      border-radius: 4px;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+    }
+
+    .register-error.active {
+      display: block;
+    }
+
+    .password-strength {
+      display: flex;
+      gap: 5px;
+      margin-top: 8px;
+    }
+
+    .strength-bar {
+      flex: 1;
+      height: 4px;
+      background: rgba(0, 255, 65, 0.2);
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+
+    .strength-bar.weak {
+      background: #ff0032;
+      width: 33%;
+    }
+
+    .strength-bar.medium {
+      background: #ffaa00;
+      width: 66%;
+    }
+
+    .strength-bar.strong {
+      background: #00ff41;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <!-- CRT Effects -->
+  <div class="scanlines"></div>
+  <div class="crt-vignette"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <nav class="nav">
+      <div class="logo">
+        <a href="/">
+          <span class="logo-icon">⚡</span>
+          <span class="logo-text">CYBER<span style="color: #00ff41">SEC</span></span>
+        </a>
+      </div>
+      <div class="nav-links">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/courses" class="nav-link">Courses</a>
+        <a href="/login" class="nav-link">Login</a>
+        <a href="/register" class="nav-link active">Register</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Register Container -->
+  <div class="register-container">
+    <div class="register-header">
+      <h1>OPERATOR REGISTRATION</h1>
+      <p>Create secure access credentials</p>
+    </div>
+
+    <div class="register-error" id="register-error"></div>
+
+    <form id="register-form">
+      <div class="form-group">
+        <label for="name">OPERATOR NAME</label>
+        <input type="text" id="name" class="form-control" placeholder="John Operator" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">EMAIL IDENTIFIER</label>
+        <input type="email" id="email" class="form-control" placeholder="operator@cybersec.local" required>
+        <div class="form-hint">Use a valid email address for system notifications</div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">ACCESS KEY</label>
+        <input type="password" id="password" class="form-control" placeholder="••••••••" required minlength="6">
+        <div class="form-hint">Minimum 6 characters, include special characters for enhanced security</div>
+        <div class="password-strength">
+          <div class="strength-bar" id="strength-1"></div>
+          <div class="strength-bar" id="strength-2"></div>
+          <div class="strength-bar" id="strength-3"></div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+          <input type="checkbox" id="terms" required style="accent-color: #00ff41;">
+          <span style="font-size: 0.85rem;">I agree to the security protocols and code of conduct</span>
+        </label>
+      </div>
+
+      <button type="submit" class="btn-register" id="register-btn">Initialize Account</button>
+
+      <div class="register-loader" id="register-loader">
+        <div class="spinner"></div>
+        <p class="text">Creating secure account...</p>
+      </div>
+    </form>
+
+    <div class="register-footer">
+      <p>Already registered? <a href="/login">Access system</a></p>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('register-form');
+      const nameInput = document.getElementById('name');
+      const emailInput = document.getElementById('email');
+      const passwordInput = document.getElementById('password');
+      const registerBtn = document.getElementById('register-btn');
+      const registerLoader = document.getElementById('register-loader');
+      const registerError = document.getElementById('register-error');
+      const toastContainer = document.getElementById('toast-container');
+      const termsCheckbox = document.getElementById('terms');
+
+      // Password strength indicator
+      passwordInput.addEventListener('input', () => {
+        const password = passwordInput.value;
+        const strengths = [
+          document.getElementById('strength-1'),
+          document.getElementById('strength-2'),
+          document.getElementById('strength-3')
+        ];
+
+        strengths.forEach(bar => {
+          bar.classList.remove('weak', 'medium', 'strong');
+        });
+
+        if (password.length > 0) {
+          let strength = 0;
+          if (password.length >= 8) strength++;
+          if (password.match(/[A-Z]/)) strength++;
+          if (password.match(/\d/) || password.match(/[^A-Za-z\d]/)) strength++;
+
+          if (strength >= 1) strengths[0].classList.add('weak');
+          if (strength >= 2) strengths[1].classList.add('medium');
+          if (strength >= 3) strengths[2].classList.add('strong');
+        }
+      });
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        if (!nameInput.value || !emailInput.value || !passwordInput.value) {
+          showError('All fields required. Complete registration form.');
+          return;
+        }
+
+        if (passwordInput.value.length < 6) {
+          showError('Password must be at least 6 characters.');
+          return;
+        }
+
+        if (!termsCheckbox.checked) {
+          showError('Terms agreement required.');
+          return;
+        }
+
+        registerBtn.disabled = true;
+        registerLoader.classList.add('active');
+        hideError();
+
+        try {
+          const response = await fetch('/api/auth/register', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              name: nameInput.value.trim(),
+              email: emailInput.value.trim(),
+              password: passwordInput.value
+            })
+          });
+
+          const data = await response.json();
+
+          if (response.ok && data.data.token) {
+            State.setToken(data.data.token, true);
+            State.setUser(data.data.student);
+            State.showToast('Operator Registered', 'Welcome to CyberSec Academy. Session initialized.', 'success');
+
+            setTimeout(() => {
+              window.location.href = '/dashboard';
+            }, 1500);
+          } else {
+            showError(data.message || 'Registration failed');
+          }
+        } catch (error) {
+          showError('Network error. Connection failed.');
+          console.error('Registration error:', error);
+        } finally {
+          registerBtn.disabled = false;
+          registerLoader.classList.remove('active');
+        }
+      });
+
+      function showError(message) {
+        registerError.textContent = `> ${message}`;
+        registerError.classList.add('active');
+      }
+
+      function hideError() {
+        registerError.classList.remove('active');
+      }
+
+      function showSuccess(message) {
+        const toast = State.showToast('Success', message, 'success');
+        return toast;
+      }
+    });
+  </script>
+</body>
+</html>

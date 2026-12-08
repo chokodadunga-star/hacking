@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | CyberSec Academy</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .login-container {
+      max-width: 480px;
+      margin: 100px auto;
+      padding: 60px;
+      background: rgba(0, 20, 40, 0.9);
+      border: 2px solid #00ff41;
+      border-radius: 8px;
+      box-shadow: 0 0 30px rgba(0, 255, 65, 0.3), inset 0 0 20px rgba(0, 255, 65, 0.1);
+    }
+
+    .login-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .login-header h1 {
+      font-size: 2rem;
+      color: #00ff41;
+      text-shadow: 0 0 10px #00ff41;
+      margin-bottom: 10px;
+    }
+
+    .login-header p {
+      color: #00ff41;
+      opacity: 0.7;
+    }
+
+    .form-group {
+      margin-bottom: 25px;
+    }
+
+    .form-group label {
+      display: block;
+      color: #00ff41;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 15px;
+      background: rgba(0, 0, 0, 0.7);
+      border: 1px solid #00ff41;
+      color: #00ff41;
+      font-family: 'Courier New', monospace;
+      font-size: 1rem;
+      border-radius: 4px;
+      transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+      outline: none;
+      box-shadow: 0 0 15px rgba(0, 255, 65, 0.5);
+    }
+
+    .form-control::placeholder {
+      color: #00ff41;
+      opacity: 0.4;
+    }
+
+    .btn-login {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(135deg, #00ff41, #00cc33);
+      color: #000;
+      font-family: 'Courier New', monospace;
+      font-weight: bold;
+      font-size: 1rem;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+    }
+
+    .btn-login:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 20px rgba(0, 255, 65, 0.5);
+    }
+
+    .btn-login:active {
+      transform: translateY(0);
+    }
+
+    .login-footer {
+      margin-top: 30px;
+      text-align: center;
+      color: #00ff41;
+      opacity: 0.7;
+    }
+
+    .login-footer a {
+      color: #00ff41;
+      text-decoration: underline;
+      transition: opacity 0.3s ease;
+    }
+
+    .login-footer a:hover {
+      opacity: 1;
+    }
+
+    .scanlines {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.15),
+        rgba(0, 0, 0, 0.15) 1px,
+        transparent 1px,
+        transparent 2px
+      );
+    }
+
+    .crt-vignette {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      background: radial-gradient(
+        circle,
+        transparent 50%,
+        rgba(0, 0, 0, 0.4) 100%
+      );
+    }
+
+    .login-loader {
+      display: none;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .login-loader.active {
+      display: block;
+    }
+
+    .login-loader .spinner {
+      width: 50px;
+      height: 50px;
+      border: 3px solid rgba(0, 255, 65, 0.3);
+      border-top-color: #00ff41;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 15px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .login-error {
+      display: none;
+      background: rgba(255, 0, 50, 0.2);
+      border: 1px solid #ff0032;
+      color: #ff0032;
+      padding: 12px;
+      border-radius: 4px;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+    }
+
+    .login-error.active {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <!-- CRT Effects -->
+  <div class="scanlines"></div>
+  <div class="crt-vignette"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <nav class="nav">
+      <div class="logo">
+        <a href="/">
+          <span class="logo-icon">⚡</span>
+          <span class="logo-text">CYBER<span style="color: #00ff41">SEC</span></span>
+        </a>
+      </div>
+      <div class="nav-links">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/courses" class="nav-link">Courses</a>
+        <a href="/login" class="nav-link active">Login</a>
+        <a href="/register" class="nav-link">Register</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Login Container -->
+  <div class="login-container">
+    <div class="login-header">
+      <h1>SYSTEM ACCESS</h1>
+      <p>Enter your credentials to proceed</p>
+    </div>
+
+    <div class="login-error" id="login-error"></div>
+
+    <form id="login-form">
+      <div class="form-group">
+        <label for="email">EMAIL IDENTIFIER</label>
+        <input type="email" id="email" class="form-control" placeholder="operator@cybersec.local" required>
+      </div>
+
+      <div class="form-group">
+        <label for="password">ACCESS KEY</label>
+        <input type="password" id="password" class="form-control" placeholder="••••••••" required>
+      </div>
+
+      <div class="form-group">
+        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+          <input type="checkbox" style="accent-color: #00ff41;">
+          <span style="font-size: 0.85rem;">Remember session</span>
+        </label>
+      </div>
+
+      <button type="submit" class="btn-login" id="login-btn">Initialize Session</button>
+
+      <div class="login-loader" id="login-loader">
+        <div class="spinner"></div>
+        <p class="text">Authenticating...</p>
+      </div>
+    </form>
+
+    <div class="login-footer">
+      <p>New operator? <a href="/register">Create account</a></p>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('login-form');
+      const emailInput = document.getElementById('email');
+      const passwordInput = document.getElementById('password');
+      const loginBtn = document.getElementById('login-btn');
+      const loginLoader = document.getElementById('login-loader');
+      const loginError = document.getElementById('login-error');
+      const toastContainer = document.getElementById('toast-container');
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        if (!emailInput.value || !passwordInput.value) {
+          showError('Email and password required');
+          return;
+        }
+
+        loginBtn.disabled = true;
+        loginLoader.classList.add('active');
+        hideError();
+
+        try {
+          const response = await fetch('/api/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              email: emailInput.value.trim(),
+              password: passwordInput.value
+            })
+          });
+
+          const data = await response.json();
+
+          if (response.ok && data.data.token) {
+            State.setToken(data.data.token, true);
+            State.setUser(data.data.student);
+            State.showToast('Authentication Successful', 'Access granted. Welcome back.', 'success');
+
+            setTimeout(() => {
+              window.location.href = '/dashboard';
+            }, 1000);
+          } else {
+            showError(data.message || 'Authentication failed');
+          }
+        } catch (error) {
+          showError('Network error. Connection failed.');
+          console.error('Login error:', error);
+        } finally {
+          loginBtn.disabled = false;
+          loginLoader.classList.remove('active');
+        }
+      });
+
+      function showError(message) {
+        loginError.textContent = `> ${message}`;
+        loginError.classList.add('active');
+      }
+
+      function hideError() {
+        loginError.classList.remove('active');
+      }
+
+      function showSuccess(message) {
+        const toast = State.showToast('Success', message, 'success');
+        return toast;
+      }
+    });
+  </script>
+</body>
+</html>
