@@ -143,7 +143,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         const options = {
           key: 'rzp_test_YOUR_TEST_KEY_HERE', // ★ REPLACE with your Razorpay Test Key ID
-          amount: 499900, // ₹4,999 in paise
+          amount: 4900, // ₹49 in paise
           currency: 'INR',
           name: 'InverseStore',
           description: 'Ethical Hacking Mastery — Lifetime Access',
