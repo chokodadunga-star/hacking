@@ -494,14 +494,14 @@ Glass ----------
 Premium ----------
 Card ---------- */
 .pricing-card {
-  background: linear-gradient(145deg, rgba(10, 15, 13, 0.9) 0%, rgba(5, 8, 7, 0.8) 100%);
+  background: linear-gradient(145deg, var(--bg-card) 0%, var(--bg) 100%);
   backdrop-filter: blur(30px);
-  border: 1px solid var(--primary-dim);
+  border: 1px solid var(--border);
   border-radius: 28px;
   padding: 50px;
   max-width: 550px;
   margin: 0 auto;
-  box-shadow: 0 40px 100px rgba(0, 255, 136, 0.15);
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5), 0 0 80px rgba(56, 189, 248, 0.08);
   transform-style: preserve-3d;
   position: relative;
 }
@@ -521,7 +521,7 @@ Card ---------- */
   font-weight: 900;
   color: var(--primary);
   margin: 28px 0;
-  text-shadow: 0 0 40px rgba(0, 255, 136, 0.4);
+  text-shadow: 0 0 40px rgba(56, 189, 248, 0.4);
 }
 .pricing-price .currency { font-size: 32px; vertical-align: top; margin-right: 2px; }
 .pricing-price .price-num { font-size: 56px; }
