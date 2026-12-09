@@ -176,7 +176,7 @@ document.addEventListener('DOMContentLoaded', () => {
           name: 'InverseStore',
           description: course?.title || 'Ethical Hacking Mastery — Lifetime Access',
           order_id: razorpayOrderId,
-          theme: { color: '#00ff88' },
+          theme: { color: '#38BDF8' },
           handler: async function (response) {
             // Verify payment on backend
             const verifyRes = await fetch('/api/payment/verify', {
