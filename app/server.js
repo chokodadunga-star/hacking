@@ -23,7 +23,7 @@ const PORT = process.env.PORT || 4000;
 
 // ★ CONFIG
 const JWT_SECRET = process.env.JWT_SECRET || 'cyber-secure-jwt-secret-change-in-production';
-const RAZORPAY_KEY_ID = process.env.RAZORPAY_KEY_ID || 'rzp_test_YOUR_TEST_KEY_HERE';
+const RAZORPAY_KEY_ID = process.env.RAZORPAY_KEY_ID || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || '';
 const RAZORPAY_KEY_SECRET = process.env.RAZORPAY_KEY_SECRET || '';
 const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'admin@cybersec.local';
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'admin123';
