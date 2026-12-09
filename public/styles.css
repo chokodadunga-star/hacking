@@ -464,7 +464,7 @@ Cards ---------- */
   margin: 0 auto;
 }
 .testimonial {
-  background: rgba(10, 15, 13, 0.6);
+  background: rgba(17, 24, 39, 0.6);
   backdrop-filter: blur(15px);
   border: 1px solid var(--border);
   border-radius: 16px;
