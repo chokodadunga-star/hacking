@@ -683,7 +683,7 @@ Effects ---------- */
 /* Extra smooth parallax mouse follow */
 .mouse-cursor-3d {
   position: fixed; width: 60px; height: 60px;
-  background: radial-gradient(circle, rgba(0, 255, 136, 0.1), transparent);
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.1), transparent);
   border-radius: 50%;
   pointer-events: none; z-index: 9999;
   opacity: 0.5;
