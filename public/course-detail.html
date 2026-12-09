@@ -389,7 +389,7 @@
     }
 
     async function checkEnrollmentStatus(courseId) {
-      const token = sessionStorage.getItem('auth_token') || localStorage.getItem('auth_token');
+      const token = sessionStorage.getItem('auth_token') || localStorage.getItem('auth_token') || localStorage.getItem('authToken');
       if (!token) {
         updateEnrollmentUI(false);
         return;
@@ -426,7 +426,7 @@
         loginPrompt.style.display = 'none';
         continueBtn.href = `/course/${currentCourse.id}/learn`;
       } else {
-        const token = sessionStorage.getItem('auth_token') || localStorage.getItem('auth_token');
+        const token = sessionStorage.getItem('auth_token') || localStorage.getItem('auth_token') || localStorage.getItem('authToken');
         if (!token) {
           enrollBtn.style.display = 'none';
           freeEnrollBtn.style.display = 'none';
@@ -460,7 +460,7 @@
       btnLoading.style.display = 'inline-flex';
 
       try {
-        const token = sessionStorage.getItem('auth_token') || localStorage.getItem('auth_token');
+        const token = sessionStorage.getItem('auth_token') || localStorage.getItem('auth_token') || localStorage.getItem('authToken');
         const res = await fetch(`/api/enroll/${currentCourse.id}`, {
           method: 'POST',
           headers: {
@@ -496,7 +496,7 @@
       btn.disabled = true;
 
       try {
-        const token = sessionStorage.getItem('auth_token') || localStorage.getItem('auth_token');
+        const token = sessionStorage.getItem('auth_token') || localStorage.getItem('auth_token') || localStorage.getItem('authToken');
         const res = await fetch(`/api/enroll/${currentCourse.id}`, {
           method: 'POST',
           headers: {
@@ -542,7 +542,7 @@
           name: State.user?.name || '',
           email: State.user?.email || ''
         },
-        theme: { color: '#00ff41' },
+        theme: { color: '#38BDF8' },
         modal: {
           ondismiss: function() {
             State.showToast('Payment Cancelled', 'You can retry anytime from the course page.', 'warning');
@@ -562,7 +562,7 @@
 
     async function verifyPayment(response, orderId) {
       try {
-        const token = sessionStorage.getItem('auth_token') || localStorage.getItem('auth_token');
+        const token = sessionStorage.getItem('auth_token') || localStorage.getItem('auth_token') || localStorage.getItem('authToken');
         const res = await fetch('/api/payment/verify', {
           method: 'POST',
           headers: {
