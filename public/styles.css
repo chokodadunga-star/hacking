@@ -564,7 +564,7 @@ Stays ----------
 Flat ---------- */
 .faq-list { max-width: 800px; margin: 0 auto; }
 .faq-item {
-  background: rgba(10, 15, 13, 0.6);
+  background: var(--bg-card);
   backdrop-filter: blur(15px);
   border: 1px solid var(--border);
   border-radius: 16px;
@@ -593,7 +593,7 @@ Simple ----------
 Bold ----------
 Centered ---------- */
 #final-cta { text-align: center; background:
-radial-gradient(circle at 50% 0%, rgba(0, 255, 136, 0.05), transparent 60%)
+radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.05), transparent 60%)
 ;}
 #final-cta .section-title { margin: 0 auto; }
 
