@@ -534,7 +534,7 @@ Card ---------- */
 }
 .pricing-features li::before {
   content: '→'; color: var(--primary); font-family: var(--mono); font-size: 14px;
-  text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+  text-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
 }
 .payment-badges {
   display: flex; justify-content: center; gap: 20px; margin-bottom: 28px; flex-wrap: wrap;
