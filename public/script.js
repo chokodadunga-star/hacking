@@ -126,33 +126,80 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // =====================================================
   // ★ ENROLL BUTTON — Razorpay payment
-  //    1) Log in to dashboard.razorpay.com
-  //    2) Settings → API Keys → Generate Test Key
-  //    3) Replace 'rzp_test_YOUR_TEST_KEY_HERE' below with
-  //       your Key ID (starts with rzp_test_...)
-  //    (Live keys only when you go live — never share the
-  //     Key Secret with anyone.)
+  //    Key ID is fetched from backend /api/enroll endpoint
+  //    Never hardcode keys in frontend!
   // =====================================================
   const enrollBtn = document.getElementById('enrollBtn');
   if (enrollBtn) {
-    enrollBtn.addEventListener('click', () => {
+    enrollBtn.addEventListener('click', async () => {
       try {
         if (typeof Razorpay === 'undefined') {
           alert('Payment gateway is still loading. Please wait a few seconds and try again.');
           return;
         }
+
+        // Check if user is logged in via token in localStorage
+        const token = localStorage.getItem('authToken');
+        if (!token) {
+          alert('Please log in to enroll. Redirecting to login...');
+          window.location.href = '/login';
+          return;
+        }
+
+        // Create order on backend (returns keyId, orderId, amount)
+        const res = await fetch('/api/enroll/course-001', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          }
+        });
+
+        const data = await res.json();
+        if (!res.ok) {
+          if (res.status === 401) {
+            alert('Session expired. Please log in again.');
+            localStorage.removeItem('authToken');
+            window.location.href = '/login';
+            return;
+          }
+          alert(data.meta?.message || 'Failed to create order. Please try again.');
+          return;
+        }
+
+        const { keyId, razorpayOrderId, amount, course } = data.data;
+
         const options = {
-          key: 'rzp_test_YOUR_TEST_KEY_HERE', // ★ REPLACE with your Razorpay Test Key ID
-          amount: 4900, // ₹49 in paise
+          key: keyId,
+          amount: amount, // already in paise from backend
           currency: 'INR',
           name: 'InverseStore',
-          description: 'Ethical Hacking Mastery — Lifetime Access',
+          description: course?.title || 'Ethical Hacking Mastery — Lifetime Access',
+          order_id: razorpayOrderId,
           theme: { color: '#00ff88' },
-          handler: function (response) {
-            alert(
-              '✅ Payment successful!\n\nPayment ID: ' + response.razorpay_payment_id +
-              '\n\nWe will contact you shortly with your course access.'
-            );
+          handler: async function (response) {
+            // Verify payment on backend
+            const verifyRes = await fetch('/api/payment/verify', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+              },
+              body: JSON.stringify({
+                razorpay_order_id: response.razorpay_order_id,
+                razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_signature: response.razorpay_signature,
+                orderId: data.data.orderId
+              })
+            });
+
+            const verifyData = await verifyRes.json();
+            if (verifyRes.ok) {
+              alert('✅ Payment successful!\n\nWelcome to the course! Access granted.');
+              window.location.href = '/dashboard';
+            } else {
+              alert('❌ Payment verification failed: ' + (verifyData.meta?.message || 'Please contact support.'));
+            }
           },
           modal: {
             ondismiss: function () {
