@@ -550,6 +550,11 @@ app.get('/admin/*', (req, res) => {
 });
 
 // ★ START SERVER
+// Safety net: log unexpected promise rejections instead of crashing the process
+process.on('unhandledRejection', (reason) => {
+  console.error('Unhandled promise rejection:', reason);
+});
+
 app.listen(PORT, () => {
   console.log(`
 ╔══════════════════════════════════════════════════════════════╗
