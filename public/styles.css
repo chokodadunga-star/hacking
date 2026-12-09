@@ -733,11 +733,11 @@ Effects ---------- */
 }
 .hero-title .accent::before {
   animation: glitchShift1 4s infinite steps(1);
-  text-shadow: -2px 0 rgba(255, 77, 106, 0.8);
+  text-shadow: -2px 0 rgba(239, 68, 68, 0.8);
 }
 .hero-title .accent::after {
   animation: glitchShift2 4s infinite steps(1);
-  text-shadow: 2px 0 rgba(77, 195, 255, 0.8);
+  text-shadow: 2px 0 rgba(56, 189, 248, 0.8);
 }
 @keyframes glitchShift1 {
   0%, 91%, 100% { opacity: 0; transform: translate(0); clip-path: inset(0); }
