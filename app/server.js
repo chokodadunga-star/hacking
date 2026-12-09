@@ -28,10 +28,12 @@ const RAZORPAY_KEY_SECRET = process.env.RAZORPAY_KEY_SECRET || '';
 const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'admin@cybersec.local';
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'admin123';
 
-const razorpay = new Razorpay({
-  key_id: RAZORPAY_KEY_ID,
-  key_secret: RAZORPAY_KEY_SECRET
-});
+// The Razorpay SDK throws at construction time when key_id is empty, so build
+// the client only when keys are present (see PAYMENTS_NOT_CONFIGURED guard in
+// the enroll route).
+const razorpay = (RAZORPAY_KEY_ID && RAZORPAY_KEY_SECRET)
+  ? new Razorpay({ key_id: RAZORPAY_KEY_ID, key_secret: RAZORPAY_KEY_SECRET })
+  : null;
 
 // ★ DATA FILES
 const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, '../public/data');
