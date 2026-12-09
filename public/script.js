@@ -307,7 +307,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const heroCanvas = document.getElementById('hero-canvas');
   if (heroCanvas && typeof THREE !== 'undefined') {
     const heroScene = new THREE.Scene();
-    heroScene.fog = new THREE.FogExp2(0x020403, 0.002);
+    heroScene.fog = new THREE.FogExp2(0x0B0F19, 0.002);
 
     const heroCamera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
     heroCamera.position.z = 15;
