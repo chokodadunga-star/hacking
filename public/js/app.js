@@ -96,6 +96,9 @@ const State = {
 
   setToken(token, remember = false) {
     this.token = token;
+    // Write the canonical 'authToken' key (used by login/register pages) plus
+    // the legacy 'auth_token' keys for backward compatibility.
+    localStorage.setItem('authToken', token);
     if (remember) {
       localStorage.setItem('auth_token', token);
     } else {
@@ -110,6 +113,7 @@ const State = {
     sessionStorage.removeItem('auth_token');
     sessionStorage.removeItem('is_admin');
     localStorage.removeItem('auth_token');
+    localStorage.removeItem('authToken');
     this.updateAuthUI();
   },
 
