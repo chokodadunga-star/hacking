@@ -699,7 +699,7 @@ Effects ---------- */
   position: fixed; top: 0; left: 0;
   height: 3px; width: 0%;
   background: linear-gradient(90deg, var(--primary-dim), var(--primary));
-  box-shadow: 0 0 12px rgba(0, 255, 136, 0.6);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
   z-index: 2000;
   transition: width 0.1s linear;
 }
