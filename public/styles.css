@@ -341,7 +341,7 @@ Background 3D ---------- */
 3D floating ---------- */
 .curriculum-section {
   background:
-    radial-gradient(circle at 50% 0%, rgba(0, 255, 136, 0.03), transparent 60%);
+    radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.03), transparent 60%);
 }
 .modules-grid {
   display: grid;
@@ -371,7 +371,7 @@ Background 3D ---------- */
 .module-card:hover {
   transform: translateY(-12px) rotateX(8deg);
   border-color: var(--primary-dim);
-  box-shadow: 0 30px 70px rgba(0, 255, 136, 0.2);
+  box-shadow: 0 30px 70px rgba(56, 189, 248, 0.2);
 }
 .module-num {
   font-family: var(--mono); font-size: 11px;
