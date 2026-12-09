@@ -330,7 +330,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const particleMaterial = new THREE.PointsMaterial({
       size: 0.15,
-      color: 0x00ff88,
+      color: 0x38BDF8,
       transparent: true,
       opacity: 0.8
     });
@@ -344,7 +344,7 @@ document.addEventListener('DOMContentLoaded', () => {
     linesGeometry.setDrawRange(0, 0);
     const linesMesh = new THREE.LineSegments(
       linesGeometry,
-      new THREE.LineBasicMaterial({ color: 0x00ff88, transparent: true, opacity: 0.15 })
+      new THREE.LineBasicMaterial({ color: 0x38BDF8, transparent: true, opacity: 0.15 })
     );
     heroScene.add(linesMesh);
 
