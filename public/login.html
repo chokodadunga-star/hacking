@@ -3,310 +3,287 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login | CyberSec Academy</title>
-  <link rel="stylesheet" href="css/style.css">
+  <title>Login | InverseStore — Ethical Hacking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
   <style>
-    .login-container {
-      max-width: 480px;
-      margin: 100px auto;
-      padding: 60px;
-      background: rgba(0, 20, 40, 0.9);
-      border: 2px solid #00ff41;
-      border-radius: 8px;
-      box-shadow: 0 0 30px rgba(0, 255, 65, 0.3), inset 0 0 20px rgba(0, 255, 65, 0.1);
+    .auth-page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
-
-    .login-header {
+    .auth-container {
+      max-width: 440px;
+      margin: 120px auto 60px;
+      padding: 40px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 40px rgba(56, 189, 248, 0.05);
+      position: relative;
+      z-index: 10;
+    }
+    .auth-header {
       text-align: center;
-      margin-bottom: 40px;
+      margin-bottom: 32px;
     }
-
-    .login-header h1 {
-      font-size: 2rem;
-      color: #00ff41;
-      text-shadow: 0 0 10px #00ff41;
-      margin-bottom: 10px;
+    .auth-header h1 {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 8px;
     }
-
-    .login-header p {
-      color: #00ff41;
-      opacity: 0.7;
+    .auth-header p {
+      color: var(--text-dim);
+      font-size: 14px;
     }
-
     .form-group {
-      margin-bottom: 25px;
+      margin-bottom: 20px;
     }
-
     .form-group label {
       display: block;
-      color: #00ff41;
-      margin-bottom: 10px;
-      font-size: 0.9rem;
-    }
-
-    .form-control {
-      width: 100%;
-      padding: 15px;
-      background: rgba(0, 0, 0, 0.7);
-      border: 1px solid #00ff41;
-      color: #00ff41;
-      font-family: 'Courier New', monospace;
-      font-size: 1rem;
-      border-radius: 4px;
-      transition: all 0.3s ease;
-    }
-
-    .form-control:focus {
-      outline: none;
-      box-shadow: 0 0 15px rgba(0, 255, 65, 0.5);
-    }
-
-    .form-control::placeholder {
-      color: #00ff41;
-      opacity: 0.4;
-    }
-
-    .btn-login {
-      width: 100%;
-      padding: 15px;
-      background: linear-gradient(135deg, #00ff41, #00cc33);
-      color: #000;
-      font-family: 'Courier New', monospace;
-      font-weight: bold;
-      font-size: 1rem;
-      border: none;
-      border-radius: 4px;
-      cursor: pointer;
-      transition: all 0.3s ease;
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
       text-transform: uppercase;
     }
-
-    .btn-login:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 5px 20px rgba(0, 255, 65, 0.5);
-    }
-
-    .btn-login:active {
-      transform: translateY(0);
-    }
-
-    .login-footer {
-      margin-top: 30px;
-      text-align: center;
-      color: #00ff41;
-      opacity: 0.7;
-    }
-
-    .login-footer a {
-      color: #00ff41;
-      text-decoration: underline;
-      transition: opacity 0.3s ease;
-    }
-
-    .login-footer a:hover {
-      opacity: 1;
-    }
-
-    .scanlines {
-      position: fixed;
-      top: 0;
-      left: 0;
+    .form-control {
       width: 100%;
-      height: 100%;
-      pointer-events: none;
-      background: repeating-linear-gradient(
-        0deg,
-        rgba(0, 0, 0, 0.15),
-        rgba(0, 0, 0, 0.15) 1px,
-        transparent 1px,
-        transparent 2px
-      );
+      padding: 14px 16px;
+      background: rgba(11, 15, 25, 0.8);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 15px;
+      border-radius: 10px;
+      transition: all 0.2s ease;
+      box-sizing: border-box;
     }
-
-    .crt-vignette {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      background: radial-gradient(
-        circle,
-        transparent 50%,
-        rgba(0, 0, 0, 0.4) 100%
-      );
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
     }
-
-    .login-loader {
+    .form-control::placeholder {
+      color: var(--text-faint);
+    }
+    .auth-error {
       display: none;
-      text-align: center;
-      padding: 20px;
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: var(--danger);
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      font-family: var(--mono);
     }
-
-    .login-loader.active {
+    .auth-error.active {
       display: block;
     }
-
-    .login-loader .spinner {
-      width: 50px;
-      height: 50px;
-      border: 3px solid rgba(0, 255, 65, 0.3);
-      border-top-color: #00ff41;
-      border-radius: 50%;
-      animation: spin 1s linear infinite;
-      margin: 0 auto 15px;
+    .auth-success {
+      display: none;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--primary);
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      font-family: var(--mono);
     }
-
+    .auth-success.active {
+      display: block;
+    }
+    .auth-footer {
+      margin-top: 24px;
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 14px;
+    }
+    .auth-footer a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .auth-footer a:hover {
+      text-decoration: underline;
+    }
+    .btn-auth {
+      width: 100%;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .loader-spinner {
+      display: inline-block;
+      width: 18px;
+      height: 18px;
+      border: 2px solid rgba(11, 15, 25, 0.3);
+      border-top-color: #0B0F19;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      vertical-align: middle;
+      margin-right: 8px;
+    }
     @keyframes spin {
       to { transform: rotate(360deg); }
     }
-
-    .login-error {
-      display: none;
-      background: rgba(255, 0, 50, 0.2);
-      border: 1px solid #ff0032;
-      color: #ff0032;
-      padding: 12px;
-      border-radius: 4px;
-      margin-bottom: 20px;
-      font-size: 0.9rem;
-    }
-
-    .login-error.active {
-      display: block;
-    }
   </style>
 </head>
-<body>
-  <!-- CRT Effects -->
-  <div class="scanlines"></div>
-  <div class="crt-vignette"></div>
+<body class="auth-page">
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="scanlines" aria-hidden="true"></div>
 
-  <!-- Header -->
-  <header class="header">
-    <nav class="nav">
-      <div class="logo">
-        <a href="/">
-          <span class="logo-icon">⚡</span>
-          <span class="logo-text">CYBER<span style="color: #00ff41">SEC</span></span>
-        </a>
-      </div>
-      <div class="nav-links">
-        <a href="/" class="nav-link">Home</a>
-        <a href="/courses" class="nav-link">Courses</a>
-        <a href="/login" class="nav-link active">Login</a>
-        <a href="/register" class="nav-link">Register</a>
-      </div>
-    </nav>
-  </header>
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">
+      <a href="/" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 8px;">
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        <span>Inverse<span style="opacity:0.5">Store</span></span>
+      </a>
+    </div>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/#curriculum">Curriculum</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/register" class="nav-cta">Register</a>
+    </div>
+  </nav>
 
-  <!-- Login Container -->
-  <div class="login-container">
-    <div class="login-header">
-      <h1>SYSTEM ACCESS</h1>
-      <p>Enter your credentials to proceed</p>
+  <!-- AUTH CONTAINER -->
+  <div class="auth-container">
+    <div class="auth-header">
+      <h1>Welcome Back</h1>
+      <p>Log in to access your course dashboard</p>
     </div>
 
-    <div class="login-error" id="login-error"></div>
+    <div class="auth-error" id="auth-error"></div>
+    <div class="auth-success" id="auth-success"></div>
 
     <form id="login-form">
       <div class="form-group">
-        <label for="email">EMAIL IDENTIFIER</label>
-        <input type="email" id="email" class="form-control" placeholder="operator@cybersec.local" required>
+        <label for="email">Email Address</label>
+        <input type="email" id="email" class="form-control" placeholder="student@example.com" required autocomplete="email">
       </div>
 
       <div class="form-group">
-        <label for="password">ACCESS KEY</label>
-        <input type="password" id="password" class="form-control" placeholder="••••••••" required>
+        <label for="password">Password</label>
+        <input type="password" id="password" class="form-control" placeholder="••••••••" required autocomplete="current-password">
       </div>
 
-      <div class="form-group">
-        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
-          <input type="checkbox" style="accent-color: #00ff41;">
-          <span style="font-size: 0.85rem;">Remember session</span>
-        </label>
-      </div>
-
-      <button type="submit" class="btn-login" id="login-btn">Initialize Session</button>
-
-      <div class="login-loader" id="login-loader">
-        <div class="spinner"></div>
-        <p class="text">Authenticating...</p>
-      </div>
+      <button type="submit" class="btn-primary btn-auth" id="login-btn">
+        <span id="btn-text">Sign In</span>
+      </button>
     </form>
 
-    <div class="login-footer">
-      <p>New operator? <a href="/register">Create account</a></p>
+    <div class="auth-footer">
+      <p>Don't have an account? <a href="/register">Register here</a></p>
     </div>
   </div>
 
-  <script src="js/app.js"></script>
+  <!-- FOOTER -->
+  <footer style="margin-top: auto;">
+    <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+      <p>© 2025 InverseStore. All rights reserved.</p>
+      <p class="footer-disclaimer">⚠️ Educational purposes only. Authorized labs only.</p>
+    </div>
+  </footer>
+
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const form = document.getElementById('login-form');
       const emailInput = document.getElementById('email');
       const passwordInput = document.getElementById('password');
       const loginBtn = document.getElementById('login-btn');
-      const loginLoader = document.getElementById('login-loader');
-      const loginError = document.getElementById('login-error');
-      const toastContainer = document.getElementById('toast-container');
+      const btnText = document.getElementById('btn-text');
+      const authError = document.getElementById('auth-error');
+      const authSuccess = document.getElementById('auth-success');
+
+      // Check if already logged in
+      const existingToken = localStorage.getItem('authToken');
+      if (existingToken) {
+        // Verify token validity
+        fetch('/api/auth/me', {
+          headers: { 'Authorization': `Bearer ${existingToken}` }
+        }).then(res => {
+          if (res.ok) {
+            window.location.href = '/dashboard';
+          } else {
+            localStorage.removeItem('authToken');
+          }
+        }).catch(() => {});
+      }
 
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
+        hideMessages();
 
-        if (!emailInput.value || !passwordInput.value) {
-          showError('Email and password required');
+        const email = emailInput.value.trim();
+        const password = passwordInput.value;
+
+        if (!email || !password) {
+          showError('Email and password are required.');
           return;
         }
 
         loginBtn.disabled = true;
-        loginLoader.classList.add('active');
-        hideError();
+        btnText.innerHTML = '<span class="loader-spinner"></span> Authenticating...';
 
         try {
-          const response = await fetch('/api/auth/login', {
+          const res = await fetch('/api/auth/login', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              email: emailInput.value.trim(),
-              password: passwordInput.value
-            })
+            body: JSON.stringify({ email, password })
           });
 
-          const data = await response.json();
+          const data = await res.json();
 
-          if (response.ok && data.data.token) {
-            State.setToken(data.data.token, true);
-            State.setUser(data.data.student);
-            State.showToast('Authentication Successful', 'Access granted. Welcome back.', 'success');
+          if (res.ok && data.data && data.data.token) {
+            // Save token to localStorage for persistent API calls across frontend
+            localStorage.setItem('authToken', data.data.token);
+            if (data.data.student) {
+              localStorage.setItem('user', JSON.stringify(data.data.student));
+            }
 
+            showSuccess('✅ Authentication successful! Redirecting to dashboard...');
             setTimeout(() => {
               window.location.href = '/dashboard';
-            }, 1000);
+            }, 800);
           } else {
-            showError(data.message || 'Authentication failed');
+            const errorMsg = data.meta?.message || data.message || 'Invalid email or password.';
+            showError(errorMsg);
           }
-        } catch (error) {
-          showError('Network error. Connection failed.');
-          console.error('Login error:', error);
+        } catch (err) {
+          console.error(err);
+          showError('Network error. Failed to connect to server.');
         } finally {
           loginBtn.disabled = false;
-          loginLoader.classList.remove('active');
+          btnText.textContent = 'Sign In';
         }
       });
 
-      function showError(message) {
-        loginError.textContent = `> ${message}`;
-        loginError.classList.add('active');
+      function showError(msg) {
+        authError.textContent = msg;
+        authError.classList.add('active');
       }
 
-      function hideError() {
-        loginError.classList.remove('active');
+      function showSuccess(msg) {
+        authSuccess.textContent = msg;
+        authSuccess.classList.add('active');
       }
 
-      function showSuccess(message) {
-        const toast = State.showToast('Success', message, 'success');
-        return toast;
+      function hideMessages() {
+        authError.classList.remove('active');
+        authSuccess.classList.remove('active');
       }
     });
   </script>
