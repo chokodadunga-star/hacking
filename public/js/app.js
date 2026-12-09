@@ -50,7 +50,11 @@ const State = {
   toastContainer: null,
 
   init() {
-    this.token = sessionStorage.getItem('auth_token') || localStorage.getItem('auth_token');
+    // login.html/register.html store the JWT under 'authToken' in localStorage.
+    // Support both keys so sessions started there are recognized here.
+    this.token = sessionStorage.getItem('auth_token')
+      || localStorage.getItem('auth_token')
+      || localStorage.getItem('authToken');
     this.isAdmin = sessionStorage.getItem('is_admin') === 'true';
     this.toastContainer = document.getElementById('toast-container');
 
