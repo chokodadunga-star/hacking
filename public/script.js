@@ -432,7 +432,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const ethosGeometry = new THREE.BufferGeometry();
     ethosGeometry.setAttribute('position', new THREE.BufferAttribute(ethosPosArray, 3));
     ethosScene.add(new THREE.Points(ethosGeometry, new THREE.PointsMaterial({
-      size: 0.12, color: 0x4dc3ff, transparent: true, opacity: 0.7
+      size: 0.12, color: 0x38BDF8, transparent: true, opacity: 0.7
     })));
 
     // Constellation lines — computed once (the whole mesh rotates together)
