@@ -454,7 +454,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ethosLineGeometry.setAttribute('position', new THREE.Float32BufferAttribute(ethosLinePositions, 3));
     ethosScene.add(new THREE.LineSegments(
       ethosLineGeometry,
-      new THREE.LineBasicMaterial({ color: 0x4dc3ff, transparent: true, opacity: 0.08 })
+      new THREE.LineBasicMaterial({ color: 0x38BDF8, transparent: true, opacity: 0.08 })
     ));
 
     function animateEthos() {
