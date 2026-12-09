@@ -425,7 +425,7 @@ Card ----------
 .instructor-badge {
   display: inline-block;
   font-family: var(--mono); font-size: 11px;
-  background: rgba(0, 255, 136, 0.1);
+  background: rgba(56, 189, 248, 0.1);
   border: 1px solid var(--primary-dim);
   color: var(--primary);
   padding: 6px 14px; border-radius: 6px;
