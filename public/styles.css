@@ -405,14 +405,14 @@ Card ----------
 }
 .instructor-avatar {
   flex: 0 0 140px; height: 140px;
-  background: rgba(0, 255, 136, 0.05);
+  background: rgba(56, 189, 248, 0.05);
   display: flex; align-items: center; justify-content: center;
   border-right: 1px solid var(--border);
   border-radius: 0 24px 24px 0;
 }
 .instructor-avatar svg {
   width: 70px; height: 70px; color: var(--primary);
-  filter: drop-shadow(0 0 20px rgba(0, 255, 136, 0.3));
+  filter: drop-shadow(0 0 20px rgba(56, 189, 248, 0.3));
 }
 .instructor-info { flex: 1; padding: 40px; min-width: 320px; }
 .instructor-info h3 {
