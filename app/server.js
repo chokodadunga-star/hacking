@@ -246,14 +246,28 @@ app.post('/api/enroll/:courseId', authMiddleware, async (req, res) => {
   const existing = enrollments.find(e => e.studentId === studentId && e.courseId === courseId);
   if (existing) return cyberResponse(res, 409, null, { code: 'ALREADY_ENROLLED', message: 'Already enrolled in this course' });
 
+  // Guard: fail clearly when the payment gateway is not configured
+  if (!RAZORPAY_KEY_ID || !RAZORPAY_KEY_SECRET) {
+    return cyberResponse(res, 503, null, {
+      code: 'PAYMENTS_NOT_CONFIGURED',
+      message: 'Payment gateway is not configured. Set RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET environment variables.'
+    });
+  }
+
   // Create Razorpay order
   const amount = course.price * 100; // Razorpay expects paise
-  const order = await razorpay.orders.create({
-    amount,
-    currency: 'INR',
-    receipt: `enroll_${studentId}_${courseId}_${Date.now()}`,
-    notes: { studentId, courseId, courseName: course.title }
-  });
+  let order;
+  try {
+    order = await razorpay.orders.create({
+      amount,
+      currency: 'INR',
+      receipt: `enroll_${studentId}_${courseId}_${Date.now()}`,
+      notes: { studentId, courseId, courseName: course.title }
+    });
+  } catch (err) {
+    console.error('Razorpay order creation failed:', err.error ? err.error : err);
+    return cyberResponse(res, 502, null, { code: 'PAYMENT_GATEWAY_ERROR', message: 'Could not create payment order. Please try again.' });
+  }
 
   // Save pending order
   const orders = readJSON(ORDERS_FILE);
