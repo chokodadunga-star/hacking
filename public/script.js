@@ -415,7 +415,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const ethosCanvas = document.getElementById('ethos-canvas');
   if (ethosCanvas && typeof THREE !== 'undefined') {
     const ethosScene = new THREE.Scene();
-    ethosScene.fog = new THREE.FogExp2(0x050807, 0.008);
+    ethosScene.fog = new THREE.FogExp2(0x0B0F19, 0.008);
 
     const ethosCamera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
     ethosCamera.position.z = 20;
