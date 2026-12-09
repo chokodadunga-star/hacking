@@ -167,7 +167,7 @@ nav {
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  box-shadow: 0 10px 40px rgba(0, 255, 136, 0.25);
+  box-shadow: 0 10px 40px rgba(56, 189, 248, 0.25);
   position: relative;
   overflow: hidden;
 }
@@ -178,7 +178,7 @@ nav {
 }
 .btn-primary:hover {
   transform: translateY(-4px) scale(1.02);
-  box-shadow: 0 20px 60px rgba(0, 255, 136, 0.4);
+  box-shadow: 0 20px 60px rgba(56, 189, 248, 0.4);
 }
 .btn-primary:hover::before { opacity: 1; }
 .btn-secondary {
