@@ -13,20 +13,20 @@
   --text-muted: #6b6b7b;
   --text-light: #ffffff;
   --text-dark: #0f0f1a;
-  --primary: #059669;
-  --primary-glow: rgba(5, 150, 105, 0.4);
-  --primary-dark: #047857;
-  --accent: #34D399;
-  --accent-glow: rgba(52, 211, 153, 0.4);
+  --primary: #ccff00;
+  --primary-glow: rgba(204, 255, 0, 0.4);
+  --primary-dark: #aacc00;
+  --accent: #e6ff33;
+  --accent-glow: rgba(230, 255, 51, 0.4);
   --border: #e0e0e0;
   --border-light: #f0f0f0;
   --shadow: rgba(0, 0, 0, 0.08);
   --shadow-lg: rgba(0, 0, 0, 0.15);
-  --shadow-glow: rgba(0, 212, 170, 0.3);
+  --shadow-glow: rgba(204, 255, 0, 0.3);
   --code-bg: #1e1e2e;
   --code-text: #e0e0e0;
   --terminal-bg: #0d1117;
-  --terminal-green: #00ff88;
+  --terminal-green: #ccff00;
   --terminal-dim: #6a737d;
 }
 
