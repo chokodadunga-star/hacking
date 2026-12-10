@@ -97,8 +97,8 @@ function animate() {
     const opacity = 0.4 + Math.sin(time * 2 + p.phase) * 0.3;
     ctx.beginPath();
     ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(0, 255, 200, ${opacity})`;
-    ctx.shadowColor = '#00ffc8';
+    ctx.fillStyle = `rgba(204, 255, 0, ${opacity})`;
+    ctx.shadowColor = '#ccff00';
     ctx.shadowBlur = 8;
     ctx.fill();
     ctx.shadowBlur = 0;
@@ -125,7 +125,7 @@ function drawConnections(time) {
         ctx.beginPath();
         ctx.moveTo(p1.x, p1.y);
         ctx.lineTo(p2.x, p2.y);
-        ctx.strokeStyle = `rgba(0, 255, 200, ${opacity * pulse})`;
+        ctx.strokeStyle = `rgba(204, 255, 0, ${opacity * pulse})`;
         ctx.lineWidth = 0.5;
         ctx.stroke();
       }
@@ -155,12 +155,13 @@ function handleTerminalInput(input) {
   // Add user command
   outputDiv.innerHTML += `<div class="terminal-line prompt">$ ${input}</div>`;
 
-  if (terminalCommands[inputVal]) {
-    const response = terminalCommands[inputVal];
-    outputDiv.innerHTML += `<div class="terminal-line output">${response}</div>`;
-  } else if (inputVal === 'cls' || inputVal === 'clear') {
+  // Clear command handled first (clears actual terminal output)
+  if (inputVal === 'cls' || inputVal === 'clear') {
     outputDiv.innerHTML = '';
     outputDiv.innerHTML += `<div class="terminal-line output">Terminal cleared</div>`;
+  } else if (terminalCommands[inputVal]) {
+    const response = terminalCommands[inputVal];
+    outputDiv.innerHTML += `<div class="terminal-line output">${response}</div>`;
   } else {
     outputDiv.innerHTML += `<div class="terminal-line error">Command not found: ${input}</div>`;
   }
@@ -184,10 +185,19 @@ if (terminalInput) {
   });
 }
 
-// Initialize with welcome message
-setTimeout(() => {
-  handleTerminalInput('help');
-}, 1000);
+// Terminal auto-run sequence on load
+const demoCommands = ['help', 'nmap', 'whois', 'dig', 'ls', 'msfconsole'];
+let demoIndex = 0;
+
+function runNextDemoCommand() {
+  if (demoIndex < demoCommands.length) {
+    handleTerminalInput(demoCommands[demoIndex]);
+    demoIndex++;
+    setTimeout(runNextDemoCommand, 1500);
+  }
+}
+
+setTimeout(runNextDemoCommand, 800);
 
 // Scroll Reveal Animations
 const revealElements = document.querySelectorAll('.reveal-card');
@@ -391,7 +401,7 @@ if (checkoutForm) {
         payment_method: paymentMethod
       },
       theme: {
-        color: '#00ffc8'
+        color: '#ccff00'
       },
       modal: {
         ondismiss: function() {
