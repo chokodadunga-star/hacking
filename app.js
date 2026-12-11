@@ -670,9 +670,13 @@ function showSuccess(email, name, paymentId = null, paymentProof = {}) {
           emailConfirmInput.disabled = true;
         })
         .catch((err) => {
-          emailStatus.textContent = err instanceof TypeError
+          const reason = err instanceof TypeError
             ? 'Could not reach the server. Please try again.'
             : err.message;
+          // Someone who has paid must always have a way to get their access
+          const help = ' If it keeps failing, email ethicalinverse@gmail.com or DM @inversematrlx on Instagram' +
+            (paymentId ? ' with your payment ID: ' + paymentId : '.');
+          emailStatus.textContent = reason + help;
           emailStatus.classList.add('error');
           confirmEmailBtn.disabled = false;
           confirmEmailBtn.textContent = 'Confirm Email';

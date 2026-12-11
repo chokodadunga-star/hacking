@@ -1,58 +1,90 @@
-# Getting the Confirm Email button working on ethicalinverse.space
+# Make the Confirm Email button work on ethicalinverse.space
 
-Right now the live site is a Render **Static Site**. A static site only serves
-files, so `/api/send-email` never runs and no email is sent. The site has to run
-as a Node **Web Service** instead.
+Why it fails now: Render runs the site as a **Static Site**, which can only show
+pages. The email code never runs. The fix is a **Web Service**, which runs the
+code. Your GitHub repo already has every file it needs.
 
-## 1. Upload these files to GitHub
+## Step 0: Get your Razorpay keys ready
 
-- `index.html`, `app.js`, `styles.css`, `legal.css`
-- `pricing.html`, `terms.html`, `privacy.html`, `refund.html`, `delivery.html`, `contact.html`
-- `server.js`, `package.json`
-- the whole `api/` folder: `_utils.js`, `create-order.js`, `send-email.js`
+Razorpay Dashboard → turn on **Test Mode** → **Account & Settings** → **API Keys**.
 
-Never upload `.env` (it holds your secret keys) or the `.claude` folder.
+- You need the **Key ID** and the **Key Secret**.
+- The secret is shown only once, when the key is made. Look in your Downloads
+  folder for a file like `rzp-key.csv` that Razorpay may have downloaded then.
+- Can't find it? Click **Regenerate Test Key** and copy both values. The Key ID
+  changes too: use the new one below.
 
-## 2. Create a Web Service on Render
+Also open your `.env` file (`open -e ~/ethical-hacking-course/.env`) and copy the
+text after `RESEND_API_KEY=`.
 
-New → Web Service → pick the same GitHub repo.
+## Step 1: Create the Web Service
 
-| Setting | Value |
+1. Render Dashboard → **+ New** (top right) → **Web Service**.
+   Not **Static Site**! The right form has **Start Command** and **Instance Type**.
+   If you see **Publish Directory**, you picked Static Site: go back.
+2. Pick the same GitHub repo your site uses → **Connect**.
+3. Fill in the form:
+
+| Field | What to put |
 |---|---|
-| Runtime | Node |
-| Build command | `npm install` |
-| Start command | `npm start` |
+| Name | `inverse-matrix-web` |
+| Language | `Node` |
+| Branch | the one already shown (usually `main`) |
+| Region | `Singapore` (closest to India) |
+| Root Directory | leave empty |
+| Build Command | `npm install` |
+| Start Command | `npm start` |
+| Instance Type | **Free** |
 
-## 3. Add environment variables (Web Service → Environment)
+4. **Environment Variables**: click **+ Add Environment Variable** three times:
 
-| Name | Value |
+| NAME_OF_VARIABLE | value |
 |---|---|
-| `RESEND_API_KEY` | your Resend API key (same as in `.env`) |
-| `EMAIL_FROM` | `INVERSE MATRIX <hello@ethicalinverse.space>` |
-| `RAZORPAY_KEY_ID` | your Razorpay key ID |
-| `RAZORPAY_KEY_SECRET` | your Razorpay key secret |
-| `COURSE_DRIVE_LINK` | leave empty for the "Hello" test email; paste the Drive link later |
+| `RESEND_API_KEY` | your Resend key from `.env` |
+| `RAZORPAY_KEY_ID` | your Razorpay Key ID (`rzp_test_UAM1SXwmXCfgmL` unless you regenerated) |
+| `RAZORPAY_KEY_SECRET` | your Razorpay Key Secret |
 
-Do not add `PORT`; Render sets it.
+No quotes, no spaces before or after.
 
-The Razorpay secret is at Razorpay Dashboard → Account & Settings → API Keys.
-It is shown only once. If you lost it, click Regenerate. That also gives a new
-key ID, so update `RAZORPAY_KEY_ID` and the `RAZORPAY_KEY` line in `app.js`.
-Paste the secret into your local `.env` too.
+5. Click **Deploy Web Service**. Wait a few minutes until it says **Live**.
 
-## 4. Move the domain to the Web Service
+## Step 2: Test on the new address first
 
-1. Old Static Site → Settings → Custom Domains → remove `ethicalinverse.space`.
-2. New Web Service → Settings → Custom Domains → add `ethicalinverse.space` (and `www`).
-3. In Cloudflare DNS, point the record to the new `...onrender.com` address Render shows.
+At the top of the new service page there is a link like
+`https://inverse-matrix-web.onrender.com`. Open it, make a test payment as before,
+then click **Confirm Email**. You should see "✓ Email confirmed! Check your
+email." and get the email. Your real site keeps working while you test.
 
-## 5. Check it worked
+## Step 3: Move your domain
 
-- `https://ethicalinverse.space/refund.html` opens (it was "not found" before).
-- Make a test payment and click Confirm Email. It should say
-  "✓ Email confirmed! Check your email." and the email should arrive.
-- If it shows "Email is not set up on the server yet.", a key is missing in
-  Render: open Web Service → Logs. The log line names the missing variable.
+1. Dashboard → open your **old Static Site** → **Settings** → **Custom Domains**
+   → delete `ethicalinverse.space` and `www.ethicalinverse.space`.
+2. Dashboard → open **inverse-matrix-web** → **Settings** → **Custom Domains** →
+   **+ Add Custom Domain** → type `ethicalinverse.space` → **Save** → **Verify**.
+   If `www.ethicalinverse.space` doesn't appear by itself, add it the same way.
 
-Note: on Render's free plan the Web Service sleeps after about 15 minutes with no
-visitors, so the first visit after that can take up to a minute to load.
+Nothing to change at Hostinger: your domain already points to Render.
+The site may be down for a minute or two while the domain moves.
+
+## Step 4: Final check
+
+Open `https://ethicalinverse.space`, make a test payment, click Confirm Email.
+
+If you see an error:
+
+| Message | Fix |
+|---|---|
+| Could not send the email | Domain is still on the old Static Site (Step 3) |
+| Email is not set up on the server yet | A key is missing: inverse-matrix-web → Environment |
+| We could not verify your payment | Wrong `RAZORPAY_KEY_SECRET`, or it doesn't match `RAZORPAY_KEY_ID` |
+
+When it all works, you can delete the old Static Site.
+
+## Later
+
+- **Course link:** inverse-matrix-web → Environment → add `COURSE_DRIVE_LINK` = your
+  Google Drive link → Save. Buyers then get the link instead of the "Hello" email.
+- **Updates:** upload changed files to GitHub as usual. Render updates the site
+  by itself.
+- **Free plan:** the service sleeps after about 15 minutes with no visitors, so
+  the first visit after that can take up to a minute to load.
