@@ -437,9 +437,6 @@ if (checkoutForm) {
     payBtn.innerHTML = '<span>Processing...</span><div class="spinner"></div>';
     payBtn.disabled = true;
 
-    // Razorpay Test Key (frontend only)
-    const RAZORPAY_KEY = 'rzp_test_UAM1SXwmXCfgmL';
-
     // Check if Razorpay is loaded
     if (typeof Razorpay === 'undefined') {
       // Wait for Razorpay to load
@@ -454,10 +451,10 @@ if (checkoutForm) {
           retries++;
           setTimeout(checkRazorpay, 200);
         } else {
-          // Final fallback - demo mode
-          console.warn('Razorpay failed to load, using demo mode');
+          // Razorpay never loaded: don't show a success screen without a payment
+          console.warn('Razorpay failed to load');
           resetButton();
-          setTimeout(() => showSuccess(email, name), 1500);
+          alert('Payment system failed to load. Please refresh the page and try again.');
         }
       }
 
@@ -467,18 +464,39 @@ if (checkoutForm) {
 
     openRazorpay();
 
-    function openRazorpay() {
+    async function openRazorpay() {
+      // The server creates the order (fixed ₹49 price) so the payment can be verified later
+      let order;
+      try {
+        const orderResponse = await fetch('/api/create-order', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email })
+        });
+        order = await orderResponse.json();
+        if (!orderResponse.ok) throw new Error(order.error);
+      } catch (err) {
+        console.error('Order error:', err);
+        resetButton();
+        alert('Payment initialization failed. Please try again.');
+        return;
+      }
+
       const options = {
-        key: RAZORPAY_KEY,
-        amount: 4900, // Amount in paise (₹49 = 4900 paise)
-        currency: 'INR',
+        key: order.keyId,
+        amount: order.amount, // in paise, set by the server (₹49 = 4900)
+        currency: order.currency,
+        order_id: order.orderId,
         name: 'INVERSE MATRIX',
         description: 'Ethical Hacking Mastery Course - Lifetime Access',
         image: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">◆</text></svg>',
         handler: function(response) {
           // Payment successful
           console.log('Payment ID:', response.razorpay_payment_id);
-          showSuccess(email, name, response.razorpay_payment_id);
+          showSuccess(email, name, response.razorpay_payment_id, {
+            orderId: response.razorpay_order_id,
+            signature: response.razorpay_signature
+          });
         },
         prefill: {
           name: name,
@@ -523,7 +541,7 @@ document.querySelectorAll('a[href="#checkout"]').forEach(link => {
   });
 });
 
-function showSuccess(email, name, paymentId = null) {
+function showSuccess(email, name, paymentId = null, paymentProof = {}) {
   const checkoutForm = document.getElementById('checkout-form');
   const checkoutSuccess = document.getElementById('checkout-success');
   const successEmail = document.getElementById('success-email');
@@ -568,10 +586,43 @@ function showSuccess(email, name, paymentId = null) {
       };
       localStorage.setItem('hacklab_order', JSON.stringify(orderData));
 
-      // Show success message and redirect after a short delay
-      setTimeout(() => {
-        window.location.href = '#dashboard';
-      }, 1500);
+      // Send the email from the server (Resend key stays in .env, not here)
+      const emailStatus = document.getElementById('email-status');
+      confirmEmailBtn.disabled = true;
+      confirmEmailBtn.textContent = 'Sending...';
+      emailStatus.textContent = '';
+      emailStatus.className = 'email-status';
+
+      fetch('/api/send-email', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: confirmedEmail,
+          name,
+          paymentId,
+          orderId: paymentProof.orderId,
+          signature: paymentProof.signature
+        })
+      })
+        .then(async (response) => {
+          if (response.ok) return;
+          const data = await response.json().catch(() => ({}));
+          throw new Error(data.error || 'Could not send the email. Please try again.');
+        })
+        .then(() => {
+          emailStatus.textContent = '✓ Email confirmed! Check your email.';
+          emailStatus.classList.add('success');
+          confirmEmailBtn.textContent = 'Confirmed';
+          emailConfirmInput.disabled = true;
+        })
+        .catch((err) => {
+          emailStatus.textContent = err instanceof TypeError
+            ? 'Could not reach the server. Please try again.'
+            : err.message;
+          emailStatus.classList.add('error');
+          confirmEmailBtn.disabled = false;
+          confirmEmailBtn.textContent = 'Confirm Email';
+        });
     };
   }
 }

@@ -1,0 +1,12 @@
+{
+  "name": "ethical-hacking-course",
+  "version": "1.0.0",
+  "private": true,
+  "description": "INVERSE MATRIX course site with Razorpay checkout and Resend emails",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20.12"
+  }
+}

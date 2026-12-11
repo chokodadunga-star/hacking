@@ -96,6 +96,36 @@ html {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-x: clip;
+}
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+
+/* Buttons and inputs don't inherit the page font by default */
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+/* Even out line lengths in big headings so no word is left alone on a line */
+.hero-title,
+.section-title,
+.cta-content h2 {
+  text-wrap: balance;
+}
+
+/* Keep section headings visible below the fixed nav when jumping to #anchors */
+section[id] {
+  scroll-margin-top: 80px;
 }
 
 body {
@@ -180,68 +210,6 @@ body {
 @media (prefers-color-scheme: dark) {
   .nav {
     background: rgba(13, 13, 13, 0.85);
-  }
-}
-
-@media (max-width: 768px) {
-  .nav-links {
-    display: none;
-    position: fixed;
-    top: 80px;
-    left: 0;
-    right: 0;
-    background: var(--bg);
-    border-bottom: 1px solid var(--border);
-    padding: 20px;
-    flex-direction: column;
-    align-items: center;
-    gap: 24px;
-    z-index: 999;
-  }
-
-  .nav-links.active {
-    display: flex;
-  }
-
-  .nav-links a {
-    width: 100%;
-    text-align: center;
-    padding: 12px;
-    font-size: 1rem;
-  }
-
-  .nav-cta {
-    display: none;
-  }
-
-  .nav-toggle {
-    display: block;
-    background: none;
-    border: none;
-    cursor: pointer;
-    padding: 8px;
-    z-index: 1001;
-  }
-
-  .nav-toggle .bar {
-    display: block;
-    width: 25px;
-    height: 3px;
-    background: var(--text);
-    margin: 5px 0;
-    transition: all 0.3s ease;
-  }
-
-  .nav-toggle.active .bar:nth-child(1) {
-    transform: rotate(45deg) translate(5px, 5px);
-  }
-
-  .nav-toggle.active .bar:nth-child(2) {
-    opacity: 0;
-  }
-
-  .nav-toggle.active .bar:nth-child(3) {
-    transform: rotate(-45deg) translate(5px, -5px);
   }
 }
 
@@ -345,6 +313,83 @@ body {
   display: none;
 }
 
+/* Mobile menu (after the base nav rules so it wins) */
+.nav-toggle {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  /* Drop-down menu that sits right under the nav bar */
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    max-height: calc(100vh - 70px);
+    max-height: calc(100dvh - 70px);
+    overflow-y: auto;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px 20px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    z-index: 999;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .nav-links a {
+    width: 100%;
+    text-align: center;
+    padding: 14px 12px;
+    font-size: 1rem;
+    border-radius: 10px;
+  }
+
+  .nav-links a::after {
+    display: none;
+  }
+
+  .nav-links a.nav-cta {
+    margin-top: 8px;
+    padding: 14px 12px;
+  }
+
+  .nav-toggle {
+    display: block;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    z-index: 1001;
+  }
+
+  .nav-toggle .bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background: var(--text);
+    margin: 5px 0;
+    transition: all 0.3s ease;
+  }
+
+  .nav-toggle.active .bar:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+
+  .nav-toggle.active .bar:nth-child(2) {
+    opacity: 0;
+  }
+
+  .nav-toggle.active .bar:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+}
+
 /* ========================================
    HERO SECTION
    ======================================== */
@@ -359,46 +404,6 @@ body {
   margin: 0 auto;
   gap: 60px;
   z-index: 1;
-}
-
-@media (max-width: 768px) {
-  .hero {
-    padding: 80px 16px 60px;
-    gap: 40px;
-  }
-
-  .hero-content {
-    padding-right: 0;
-    order: 2;
-  }
-
-  .hero-visual {
-    order: 1;
-  }
-
-  .hero-stats {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
-  }
-
-  .hero-stats .stat {
-    padding: 12px;
-  }
-
-  .hero-stats .stat-number {
-    font-size: 1.75rem;
-  }
-
-  .hero-cta-group {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 12px;
-  }
-
-  .btn-primary {
-    width: 100%;
-    justify-content: center;
-  }
 }
 
 .hero-content {
@@ -537,7 +542,7 @@ body {
 
 .stat-number {
   display: block;
-  font-size: 2.5rem;
+  font-size: clamp(1.75rem, 2.6vw, 2.5rem);
   font-weight: 700;
   color: var(--primary);
   line-height: 1;
@@ -688,6 +693,7 @@ body {
 .terminal-window {
   width: 100%;
   max-width: 580px;
+  text-align: left;
   background: var(--terminal-bg);
   border-radius: 16px;
   overflow: hidden;
@@ -743,6 +749,7 @@ body {
   min-height: 280px;
   max-height: 400px;
   overflow-y: auto;
+  overflow-wrap: anywhere;
 }
 
 .terminal-line {
@@ -814,12 +821,6 @@ body {
   z-index: 1;
 }
 
-@media (max-width: 480px) {
-  .section {
-    padding: 60px 12px;
-  }
-}
-
 .section-alt {
   background: var(--bg-alt);
 }
@@ -869,7 +870,7 @@ body {
    ======================================== */
 .features-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   gap: 24px;
 }
 
@@ -1088,7 +1089,7 @@ body {
    ======================================== */
 .testimonials-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
   gap: 24px;
 }
 
@@ -1171,7 +1172,7 @@ body {
    ======================================== */
 .pricing-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
   gap: 24px;
   max-width: 600px;
   margin: 0 auto;
@@ -1775,10 +1776,81 @@ body {
   margin-top: 24px;
 }
 
+.email-confirmation {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.email-confirmation .success-email {
+  flex-basis: 100%;
+  overflow-wrap: anywhere;
+}
+
+.email-input {
+  flex: 1 1 200px;
+  min-width: 0;
+  padding: 12px 14px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.email-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-glow);
+}
+
+.email-input:disabled {
+  opacity: 0.7;
+}
+
+.btn-small {
+  padding: 12px 20px;
+  font-size: 0.95rem;
+}
+
+.checkout-success .email-confirmation .btn-primary {
+  margin-top: 0;
+}
+
+.btn-primary:disabled {
+  cursor: default;
+  opacity: 0.85;
+}
+
+.email-status {
+  flex-basis: 100%;
+  margin-top: 4px;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.email-status:empty {
+  display: none;
+}
+
+.email-status.success {
+  color: var(--primary);
+}
+
+.email-status.error {
+  color: #ff6b6b;
+}
+
 /* ========================================
    FOOTER
    ======================================== */
 .footer {
+  position: relative; /* sit above the animated background canvas */
+  z-index: 1;
   background: var(--bg-darker);
   border-top: 1px solid var(--border);
   padding: 80px 24px 40px;
@@ -1928,12 +2000,15 @@ body {
 
 /* ========================================
    RESPONSIVE
+   Breakpoints: 1200 small laptop · 1024 tablet landscape ·
+   860 checkout stack · 768 tablet portrait / large phone ·
+   480 phone · 360 small phone
    ======================================== */
-@media (max-width: 1024px) {
+
+/* Small laptops: keep the two-column hero but give it room */
+@media (max-width: 1200px) {
   .hero {
-    grid-template-columns: 1fr;
-    text-align: center;
-    padding-top: 100px;
+    gap: 40px;
   }
 
   .hero-content {
@@ -1941,106 +2016,370 @@ body {
   }
 
   .hero-stats {
-    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
   }
 
-  .hero-cta-group {
-    justify-content: center;
+  .stat {
+    padding: 16px 10px;
+  }
+}
+
+/* Tablets: single-column hero, content first */
+@media (max-width: 1024px) {
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    text-align: center;
+    padding: 120px 24px 72px;
+    gap: 48px;
   }
 
+  .hero-subtitle {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-stats {
+    max-width: 640px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-cta-group,
   .trust-logos {
     justify-content: center;
   }
 
+  .terminal-window {
+    max-width: 640px;
+  }
+
+  .section {
+    padding: 72px 24px;
+  }
+
+  .checkout-grid {
+    gap: 24px;
+  }
+
+  .checkout-summary,
+  .checkout-form-card {
+    padding: 32px 28px;
+  }
+
   .footer-grid {
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
   }
 
   .footer-brand {
-    grid-column: span 3;
-    max-width: none;
+    grid-column: 1 / -1;
+    max-width: 520px;
   }
 }
 
+/* Checkout: stack summary and form before they get cramped */
+@media (max-width: 860px) {
+  .checkout-grid {
+    grid-template-columns: 1fr;
+    max-width: 560px;
+  }
+
+  .checkout-summary {
+    position: static;
+  }
+}
+
+/* Tablet portrait and large phones */
 @media (max-width: 768px) {
-  .nav-links a:not(.nav-cta) {
-    display: none;
+  .hero {
+    padding: 104px 16px 56px;
+    gap: 40px;
+  }
+
+  .hero-badge {
+    margin-bottom: 20px;
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-bottom: 32px;
   }
 
   .hero-stats {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 32px;
   }
 
-  .features-grid {
-    grid-template-columns: 1fr;
+  .stat {
+    padding: 16px 12px;
+    border-radius: 14px;
   }
 
-  .testimonials-grid {
-    grid-template-columns: 1fr;
+  .hero-cta-group {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    max-width: 420px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 32px;
   }
 
-  .pricing-cards {
-    grid-template-columns: 1fr;
+  .hero-cta-group .btn-primary,
+  .hero-cta-group .btn-secondary {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .trust-logos {
+    gap: 12px 24px;
+  }
+
+  .terminal-body {
+    min-height: 220px;
+    max-height: 320px;
+    padding: 18px;
+    font-size: 0.8rem;
+  }
+
+  .terminal-header,
+  .terminal-input-line {
+    padding: 14px 16px;
+  }
+
+  #terminal-input {
+    font-size: 16px; /* 16px or more stops iPhones zooming in when tapped */
+  }
+
+  .section {
+    padding: 64px 16px;
+  }
+
+  .section-header {
+    margin-bottom: 40px;
+  }
+
+  .section-sub {
+    font-size: 1rem;
+  }
+
+  .feature-card {
+    padding: 28px 24px;
+  }
+
+  .curriculum-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 32px;
+  }
+
+  .tab-btn {
+    padding: 12px 10px;
   }
 
   .module-header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
+    gap: 14px;
+    padding: 18px;
   }
 
-  .footer-grid {
-    grid-template-columns: 1fr 1fr;
+  .module-number {
+    width: 40px;
+    height: 40px;
+    font-size: 1.05rem;
   }
 
-  .footer-brand {
-    grid-column: span 2;
+  .module-meta {
+    padding: 14px 18px;
+    gap: 10px 14px;
+  }
+
+  .testimonial-card {
+    padding: 24px;
+  }
+
+  .pricing-card {
+    padding: 36px 24px;
+  }
+
+  .amount {
+    font-size: 4rem;
+  }
+
+  .guarantee {
+    margin-top: 40px;
+    padding: 20px;
+  }
+
+  .faq-item summary {
+    gap: 16px;
+    padding: 18px 20px;
+  }
+
+  .faq-item p {
+    padding: 0 20px 18px;
+  }
+
+  .cta-section {
+    padding: 80px 16px;
+  }
+
+  .cta-content > p {
+    font-size: 1rem;
   }
 
   .cta-timer {
-    gap: 12px;
+    gap: 10px;
   }
 
   .timer-box {
-    min-width: 60px;
+    min-width: 64px;
     padding: 12px 8px;
   }
 
   .timer-box span {
     font-size: 2rem;
   }
-}
 
-@media (max-width: 480px) {
-  .nav-container {
-    padding: 16px 16px;
+  .btn-large {
+    padding: 18px 28px;
+    font-size: 1.05rem;
   }
 
-  .hero {
-    padding: 100px 16px 60px;
+  .cta-content .btn-large {
+    width: 100%;
+    max-width: 420px;
+    justify-content: center;
   }
 
-  .section {
-    padding: 80px 16px;
+  .checkout-summary,
+  .checkout-form-card {
+    padding: 28px 20px;
+    border-radius: 20px;
   }
 
-  .feature-card,
-  .testimonial-card,
-  .pricing-card {
-    padding: 24px;
+  .footer {
+    padding: 56px 16px 32px;
   }
 
   .footer-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .footer-brand {
-    grid-column: span 1;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px 24px;
+    margin-bottom: 32px;
   }
 
   .footer-bottom {
     flex-direction: column;
     text-align: center;
+  }
+}
+
+/* Phones */
+@media (max-width: 480px) {
+  .nav-container {
+    padding: 14px 16px;
+  }
+
+  .nav-logo {
+    font-size: 1.1rem;
+  }
+
+  .hero-title {
+    font-size: clamp(2.1rem, 10vw, 2.5rem);
+  }
+
+  .stat-label {
+    font-size: 0.7rem;
+  }
+
+  .cta-timer {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    max-width: 340px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .timer-box {
+    min-width: 0;
+  }
+
+  .timer-box span {
+    font-size: 1.6rem;
+  }
+
+  .timer-box label {
+    font-size: 0.6rem;
+  }
+
+  .summary-item {
+    gap: 12px;
+  }
+
+  .payment-method .method-info {
+    gap: 12px;
+    padding: 14px 16px;
+  }
+
+  .checkout-success {
+    padding: 24px 0;
+  }
+
+  .email-confirmation .btn-primary {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Small phones (iPhone SE 1st gen, older Androids) */
+@media (max-width: 360px) {
+  .section,
+  .hero {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .hero-stats {
+    gap: 8px;
+  }
+
+  .stat-number {
+    font-size: 1.5rem;
+  }
+
+  .amount {
+    font-size: 3.25rem;
+  }
+
+  .tab-btn {
+    font-size: 0.85rem;
+  }
+}
+
+/* Phones held sideways: short screens */
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero {
+    padding-top: 96px;
+  }
+
+  .terminal-body {
+    min-height: 160px;
+    max-height: 220px;
+  }
+}
+
+/* Touch screens: no "stuck" hover lift after tapping */
+@media (hover: none) {
+  .stat:hover,
+  .feature-card:hover,
+  .testimonial-card:hover,
+  .btn-primary:hover,
+  .nav-cta:hover,
+  .social-links a:hover {
+    transform: none;
   }
 }
 
