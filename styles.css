@@ -183,6 +183,68 @@ body {
   }
 }
 
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+    position: fixed;
+    top: 80px;
+    left: 0;
+    right: 0;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    padding: 20px;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    z-index: 999;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .nav-links a {
+    width: 100%;
+    text-align: center;
+    padding: 12px;
+    font-size: 1rem;
+  }
+
+  .nav-cta {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: block;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    z-index: 1001;
+  }
+
+  .nav-toggle .bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background: var(--text);
+    margin: 5px 0;
+    transition: all 0.3s ease;
+  }
+
+  .nav-toggle.active .bar:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+
+  .nav-toggle.active .bar:nth-child(2) {
+    opacity: 0;
+  }
+
+  .nav-toggle.active .bar:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+  }
+}
+
 .nav-container {
   max-width: 1400px;
   margin: 0 auto;
@@ -297,6 +359,46 @@ body {
   margin: 0 auto;
   gap: 60px;
   z-index: 1;
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding: 80px 16px 60px;
+    gap: 40px;
+  }
+
+  .hero-content {
+    padding-right: 0;
+    order: 2;
+  }
+
+  .hero-visual {
+    order: 1;
+  }
+
+  .hero-stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .hero-stats .stat {
+    padding: 12px;
+  }
+
+  .hero-stats .stat-number {
+    font-size: 1.75rem;
+  }
+
+  .hero-cta-group {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .btn-primary {
+    width: 100%;
+    justify-content: center;
+  }
 }
 
 .hero-content {
@@ -708,8 +810,14 @@ body {
    ======================================== */
 .section {
   position: relative;
-  padding: 120px 24px;
+  padding: 80px 16px;
   z-index: 1;
+}
+
+@media (max-width: 480px) {
+  .section {
+    padding: 60px 12px;
+  }
 }
 
 .section-alt {

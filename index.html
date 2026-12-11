@@ -699,7 +699,11 @@
             <div class="success-icon">✓</div>
             <h3>Order Confirmed!</h3>
             <p>Check your email for instant access to the course dashboard.</p>
-            <p class="success-email">Sent to: <span id="success-email"></span></p>
+            <div class="email-confirmation">
+              <p class="success-email">Sent to: <span id="success-email"></span></p>
+              <input type="email" id="email-confirm" class="email-input" placeholder="Enter email to confirm" required>
+              <button class="btn-primary btn-small" id="confirm-email-btn">Confirm Email</button>
+            </div>
             <button class="btn-primary btn-full" onclick="window.location.href='#dashboard'">Go to Dashboard</button>
           </div>
         </div>

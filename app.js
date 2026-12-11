@@ -185,6 +185,52 @@ if (terminalInput) {
   });
 }
 
+// Navigation toggle for mobile
+const navToggle = document.getElementById('nav-toggle');
+const navLinks = document.querySelector('.nav-links');
+
+if (navToggle && navLinks) {
+  navToggle.addEventListener('click', function() {
+    this.classList.toggle('active');
+    navLinks.classList.toggle('active');
+  });
+
+  // Close mobile menu when clicking nav links
+  const navAnchorLinks = navLinks.querySelectorAll('a');
+  navAnchorLinks.forEach(link => {
+    link.addEventListener('click', function() {
+      navToggle.classList.remove('active');
+      navLinks.classList.remove('active');
+    });
+  });
+
+  // Close mobile menu when clicking outside
+  document.addEventListener('click', function(e) {
+    if (!navToggle.contains(e.target) && !navLinks.contains(e.target)) {
+      navToggle.classList.remove('active');
+      navLinks.classList.remove('active');
+    }
+  });
+}
+
+// Scroll reveal animations
+const revealElements = document.querySelectorAll('.reveal-card');
+const observerOptions = {
+  threshold: 0.1,
+  rootMargin: '0px 0px -50px 0px'
+};
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, observerOptions);
+
+revealElements.forEach(el => observer.observe(el));
+
 // Terminal auto-run sequence on load
 const demoCommands = ['help', 'nmap', 'whois', 'dig', 'ls', 'msfconsole'];
 let demoIndex = 0;
@@ -420,20 +466,53 @@ function showSuccess(email, name, paymentId = null) {
   const checkoutForm = document.getElementById('checkout-form');
   const checkoutSuccess = document.getElementById('checkout-success');
   const successEmail = document.getElementById('success-email');
+  const emailConfirmInput = document.getElementById('email-confirm');
+  const confirmEmailBtn = document.getElementById('confirm-email-btn');
 
   checkoutForm.classList.add('hidden');
   checkoutSuccess.classList.remove('hidden');
   successEmail.textContent = email;
 
-  // Store order in localStorage
-  const orderData = {
-    email,
-    name,
-    date: new Date().toISOString(),
-    amount: 49,
-    paymentId: paymentId || 'demo_' + Date.now()
-  };
-  localStorage.setItem('hacklab_order', JSON.stringify(orderData));
+  // Pre-fill the confirmation input with the payment email
+  if (emailConfirmInput) {
+    emailConfirmInput.value = email;
+  }
+
+  // Handle email confirmation
+  if (confirmEmailBtn) {
+    confirmEmailBtn.onclick = function() {
+      const confirmedEmail = emailConfirmInput.value.trim();
+      if (!confirmedEmail) {
+        alert('Please enter an email address');
+        return;
+      }
+
+      // Validate email format
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(confirmedEmail)) {
+        alert('Please enter a valid email address');
+        return;
+      }
+
+      // Update the displayed email
+      successEmail.textContent = confirmedEmail;
+
+      // Store order in localStorage with confirmed email
+      const orderData = {
+        email: confirmedEmail,
+        name,
+        date: new Date().toISOString(),
+        amount: 49,
+        paymentId: paymentId || 'demo_' + Date.now()
+      };
+      localStorage.setItem('hacklab_order', JSON.stringify(orderData));
+
+      // Show success message and redirect after a short delay
+      setTimeout(() => {
+        window.location.href = '#dashboard';
+      }, 1500);
+    };
+  }
 }
 
 function resetButton() {
