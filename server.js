@@ -72,6 +72,8 @@ http.createServer((req, res) => {
   fs.readFile(file, (err, data) => {
     if (err) return notFound(res);
     res.setHeader('Content-Type', type);
+    // Make browsers (especially phones) check for a newer file on every visit
+    res.setHeader('Cache-Control', 'no-cache');
     res.end(data);
   });
 }).listen(PORT, () => {

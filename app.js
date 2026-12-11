@@ -469,32 +469,27 @@ if (checkoutForm) {
 
     async function openRazorpay() {
       // Preferred: the server creates the order (fixed ₹49 price) so the payment can be
-      // verified before the email is sent. If the server isn't set up for that yet
-      // (no RAZORPAY_KEY_SECRET, or no server at all), open Razorpay directly as before.
+      // verified before the email is sent. If that fails for any reason (secret not set,
+      // old server code, static hosting, slow network), open Razorpay directly instead.
       let order = null;
       try {
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 8000);
         const orderResponse = await fetch('/api/create-order', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name, email })
+          body: JSON.stringify({ name, email }),
+          signal: controller.signal
         });
+        clearTimeout(timeout);
         const data = await orderResponse.json().catch(() => ({}));
-        if (orderResponse.ok) {
+        if (orderResponse.ok && data.orderId && data.keyId) {
           order = data;
-        } else if (orderResponse.status === 404 || data.code === 'PAYMENTS_NOT_CONFIGURED') {
-          console.warn('Server orders not set up; opening Razorpay without an order');
         } else {
-          throw new Error(data.error || 'Could not start the payment');
+          console.warn('No server order (HTTP ' + orderResponse.status + '):', data.error || 'unexpected response');
         }
       } catch (err) {
-        if (err instanceof TypeError) {
-          console.warn('Order server unreachable; opening Razorpay without an order');
-        } else {
-          console.error('Order error:', err);
-          resetButton();
-          alert('Payment initialization failed. Please try again.');
-          return;
-        }
+        console.warn('Order server unreachable:', err);
       }
 
       const options = {
@@ -539,7 +534,7 @@ if (checkoutForm) {
       } catch (err) {
         console.error('Razorpay error:', err);
         resetButton();
-        alert('Payment initialization failed. Please try again.');
+        alert('Payment could not start. Please try again.\n(' + ((err && err.message) || 'Razorpay error') + ')');
       }
     }
   });
