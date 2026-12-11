@@ -384,10 +384,52 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     if (target) {
       e.preventDefault();
       target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (href === '#buy') finishBuyJump(target);
     }
     // If target doesn't exist, let browser handle it normally
   });
 });
+
+// After a buy button scrolls to the payment form:
+// 1. If something above the form changed height during the scroll (fonts loading,
+//    animations), nudge the form back to the top once.
+// 2. On computers, put the cursor in the email box. Not on phones/tablets:
+//    the keyboard would pop up over the form.
+function finishBuyJump(target) {
+  const emailInput = document.getElementById('email');
+  let phaseStart = performance.now();
+  let lastY = -1;
+  let stillFrames = 0;
+  let corrected = false;
+
+  function check() {
+    const y = window.scrollY;
+    stillFrames = Math.abs(y - lastY) < 1 ? stillFrames + 1 : 0;
+    lastY = y;
+    const elapsed = performance.now() - phaseStart;
+    const scrollStopped = (elapsed > 200 && stillFrames >= 8) || elapsed > 4000;
+    if (!scrollStopped) {
+      requestAnimationFrame(check);
+      return;
+    }
+
+    const wantedTop = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+    if (!corrected && Math.abs(target.getBoundingClientRect().top - wantedTop) > 8) {
+      corrected = true;
+      phaseStart = performance.now();
+      stillFrames = 0;
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      requestAnimationFrame(check);
+      return;
+    }
+
+    const formVisible = emailInput && emailInput.offsetParent !== null; // hidden after payment
+    if (formVisible && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      emailInput.focus({ preventScroll: true });
+    }
+  }
+  requestAnimationFrame(check);
+}
 
 // Theme toggle
 const themeToggle = document.createElement('button');

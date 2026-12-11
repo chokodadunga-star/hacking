@@ -128,6 +128,11 @@ section[id] {
   scroll-margin-top: 80px;
 }
 
+/* Buy buttons jump straight to the payment form (Email / Name / Payment method) */
+#buy {
+  scroll-margin-top: 88px;
+}
+
 body {
   font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   background: var(--bg);
@@ -746,8 +751,7 @@ body {
   font-size: 0.85rem;
   line-height: 1.8;
   color: var(--terminal-green);
-  min-height: 280px;
-  max-height: 400px;
+  height: 360px; /* fixed, so the demo typing never pushes the page down */
   overflow-y: auto;
   overflow-wrap: anywhere;
 }
@@ -2139,8 +2143,7 @@ body {
   }
 
   .terminal-body {
-    min-height: 220px;
-    max-height: 320px;
+    height: 280px;
     padding: 18px;
     font-size: 0.8rem;
   }
@@ -2366,8 +2369,7 @@ body {
   }
 
   .terminal-body {
-    min-height: 160px;
-    max-height: 220px;
+    height: 200px;
   }
 }
 
