@@ -176,7 +176,7 @@ function handleTerminalInput(input) {
 
 const terminalInput = document.getElementById('terminal-input');
 if (terminalInput) {
-  terminalInput.addEventListener('keypress', function(e) {
+  terminalInput.addEventListener('keydown', function(e) {
     if (e.key === 'Enter') {
       const input = this.value;
       handleTerminalInput(input);
@@ -245,24 +245,6 @@ function runNextDemoCommand() {
 
 setTimeout(runNextDemoCommand, 800);
 
-// Scroll Reveal Animations
-const revealElements = document.querySelectorAll('.reveal-card');
-const observerOptions = {
-  threshold: 0.1,
-  rootMargin: '0px 0px -50px 0px'
-};
-
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      observer.unobserve(entry.target);
-    }
-  });
-}, observerOptions);
-
-revealElements.forEach(el => observer.observe(el));
-
 // Curriculum Tab Switching
 const tabButtons = document.querySelectorAll('.tab-btn');
 const tabContents = document.querySelectorAll('.tab-content');
@@ -323,19 +305,30 @@ updateCountdown(ctaEndDate, 'timer');
 
 // Stat counters animation
 const statNumbers = document.querySelectorAll('.stat-number');
+let statsAnimated = false;
 
 function animateStats() {
+  if (statsAnimated) return;
+  statsAnimated = true;
+
   statNumbers.forEach(el => {
     const targetText = el.dataset.count;
     const duration = 2000;
-    const end = parseInt(targetText.replace(/[^0-9]/g, ''));
+    const isDecimal = targetText.includes('.');
+    const end = isDecimal ? parseFloat(targetText) : parseInt(targetText.replace(/[^0-9]/g, ''), 10);
 
     let startTime = null;
 
     function step(timestamp) {
       if (!startTime) startTime = timestamp;
       const progress = Math.min((timestamp - startTime) / duration, 1);
-      el.textContent = Math.floor(progress * end);
+      const current = progress * end;
+
+      if (isDecimal) {
+        el.textContent = current.toFixed(1);
+      } else {
+        el.textContent = Math.floor(current);
+      }
 
       if (progress < 1) {
         requestAnimationFrame(step);
@@ -348,7 +341,25 @@ function animateStats() {
   });
 }
 
-// Observe stats section
+// Observe stats section - using more reliable detection
+function checkStatsVisibility() {
+  const statsSection = document.querySelector('.hero-stats');
+  if (!statsSection || statsAnimated) return;
+
+  const rect = statsSection.getBoundingClientRect();
+  const isVisible = rect.top < window.innerHeight && rect.bottom > 0;
+
+  if (isVisible) {
+    animateStats();
+  }
+}
+
+// Check on load and scroll
+checkStatsVisibility();
+window.addEventListener('scroll', checkStatsVisibility, { passive: true });
+window.addEventListener('resize', checkStatsVisibility);
+
+// Also use IntersectionObserver as backup
 const statsObserver = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
@@ -356,21 +367,25 @@ const statsObserver = new IntersectionObserver((entries) => {
       statsObserver.unobserve(entry.target);
     }
   });
-}, { threshold: 0.2 });
+}, { threshold: 0.1, rootMargin: '50px' });
 
-const statsSection = document.querySelector('.hero-stats');
-if (statsSection) {
-  statsObserver.observe(statsSection);
+const statsSectionEl = document.querySelector('.hero-stats');
+if (statsSectionEl) {
+  statsObserver.observe(statsSectionEl);
 }
 
 // Smooth Scroll
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   anchor.addEventListener('click', function (e) {
-    e.preventDefault();
-    const target = document.querySelector(this.getAttribute('href'));
+    const href = this.getAttribute('href');
+    if (!href || href === '#') return;
+
+    const target = document.querySelector(href);
     if (target) {
+      e.preventDefault();
       target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
+    // If target doesn't exist, let browser handle it normally
   });
 });
 
@@ -405,11 +420,18 @@ const checkoutForm = document.getElementById('checkout-form');
 if (checkoutForm) {
   checkoutForm.addEventListener('submit', function(e) {
     e.preventDefault();
+    e.stopPropagation();
 
     const email = document.getElementById('email').value;
     const name = document.getElementById('name').value;
-    const paymentMethod = document.querySelector('input[name="payment"]:checked').value;
+    const paymentMethod = document.querySelector('input[name="payment"]:checked')?.value || 'upi';
     const payBtn = document.getElementById('pay-btn');
+
+    // Validate form
+    if (!email || !name) {
+      alert('Please fill in all required fields');
+      return;
+    }
 
     // Show loading state
     payBtn.innerHTML = '<span>Processing...</span><div class="spinner"></div>';
@@ -418,49 +440,88 @@ if (checkoutForm) {
     // Razorpay Test Key (frontend only)
     const RAZORPAY_KEY = 'rzp_test_UAM1SXwmXCfgmL';
 
+    // Check if Razorpay is loaded
     if (typeof Razorpay === 'undefined') {
-      // Fallback if Razorpay not loaded
-      console.warn('Razorpay not loaded, using demo mode');
-      setTimeout(() => showSuccess(email, name), 1500);
+      // Wait for Razorpay to load
+      console.warn('Razorpay not loaded yet, waiting...');
+      let retries = 0;
+      const maxRetries = 15;
+
+      function checkRazorpay() {
+        if (typeof Razorpay !== 'undefined') {
+          openRazorpay();
+        } else if (retries < maxRetries) {
+          retries++;
+          setTimeout(checkRazorpay, 200);
+        } else {
+          // Final fallback - demo mode
+          console.warn('Razorpay failed to load, using demo mode');
+          resetButton();
+          setTimeout(() => showSuccess(email, name), 1500);
+        }
+      }
+
+      checkRazorpay();
       return;
     }
 
-    const options = {
-      key: RAZORPAY_KEY,
-      amount: 4900, // Amount in paise (₹49 = 4900 paise)
-      currency: 'INR',
-      name: 'HACKLAB',
-      description: 'Ethical Hacking Mastery Course - Lifetime Access',
-      image: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">◆</text></svg>',
-      handler: function(response) {
-        // Payment successful
-        console.log('Payment ID:', response.razorpay_payment_id);
-        showSuccess(email, name, response.razorpay_payment_id);
-      },
-      prefill: {
-        name: name,
-        email: email,
-        contact: ''
-      },
-      notes: {
-        course: 'Ethical Hacking Mastery',
-        payment_method: paymentMethod
-      },
-      theme: {
-        color: '#ccff00'
-      },
-      modal: {
-        ondismiss: function() {
-          // User closed the modal
-          resetButton();
-        }
-      }
-    };
+    openRazorpay();
 
-    const rzp = new Razorpay(options);
-    rzp.open();
+    function openRazorpay() {
+      const options = {
+        key: RAZORPAY_KEY,
+        amount: 4900, // Amount in paise (₹49 = 4900 paise)
+        currency: 'INR',
+        name: 'INVERSE MATRIX',
+        description: 'Ethical Hacking Mastery Course - Lifetime Access',
+        image: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">◆</text></svg>',
+        handler: function(response) {
+          // Payment successful
+          console.log('Payment ID:', response.razorpay_payment_id);
+          showSuccess(email, name, response.razorpay_payment_id);
+        },
+        prefill: {
+          name: name,
+          email: email,
+          contact: ''
+        },
+        notes: {
+          course: 'Ethical Hacking Mastery',
+          payment_method: paymentMethod
+        },
+        theme: {
+          color: '#ccff00'
+        },
+        modal: {
+          ondismiss: function() {
+            // User closed the modal
+            resetButton();
+          }
+        }
+      };
+
+      try {
+        const rzp = new Razorpay(options);
+        rzp.open();
+      } catch (err) {
+        console.error('Razorpay error:', err);
+        resetButton();
+        alert('Payment initialization failed. Please try again.');
+      }
+    }
   });
 }
+
+// Ensure checkout section anchor links work properly
+document.querySelectorAll('a[href="#checkout"]').forEach(link => {
+  link.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.getElementById('checkout');
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
 
 function showSuccess(email, name, paymentId = null) {
   const checkoutForm = document.getElementById('checkout-form');
