@@ -657,8 +657,10 @@ function showSuccess(email, name, paymentId = null, paymentProof = {}) {
         })
       })
         .then(async (response) => {
-          if (response.ok) return;
+          // Only the real server replies { ok: true }. A static host answers
+          // 200 with an empty body, which must not count as "sent".
           const data = await response.json().catch(() => ({}));
+          if (response.ok && data.ok) return;
           throw new Error(data.error || 'Could not send the email. Please try again.');
         })
         .then(() => {

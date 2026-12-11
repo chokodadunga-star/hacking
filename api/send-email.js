@@ -62,6 +62,8 @@ module.exports = async function sendEmail(req, res) {
   const apiKey = process.env.RESEND_API_KEY;
   const razorpaySecret = process.env.RAZORPAY_KEY_SECRET;
   if (!apiKey || !razorpaySecret) {
+    const missing = [!apiKey && 'RESEND_API_KEY', !razorpaySecret && 'RAZORPAY_KEY_SECRET'].filter(Boolean);
+    console.error('send-email: missing environment variable(s):', missing.join(', '));
     return reply(res, 500, { error: 'Email is not set up on the server yet.' });
   }
 

@@ -128,6 +128,23 @@ section[id] {
   scroll-margin-top: 80px;
 }
 
+/* Details the site owner still has to fill in: impossible to miss */
+.fill-in {
+  background: #ffe14d;
+  color: #000 !important;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-weight: 600;
+  outline: 2px dashed #ff4d4d;
+}
+
+/* Links inside text on the main page (refund policy etc.) */
+.guarantee a,
+.faq-item p a,
+.pricing-note a {
+  color: var(--primary);
+}
+
 /* Buy buttons jump straight to the payment form (Email / Name / Payment method) */
 #buy {
   scroll-margin-top: 88px;
