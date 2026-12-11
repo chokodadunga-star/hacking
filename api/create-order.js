@@ -17,7 +17,11 @@ module.exports = async function createOrder(req, res) {
   const keyId = process.env.RAZORPAY_KEY_ID;
   const keySecret = process.env.RAZORPAY_KEY_SECRET;
   if (!keyId || !keySecret) {
-    return reply(res, 500, { error: 'Payments are not set up on the server yet.' });
+    // The checkout falls back to opening Razorpay without an order when it sees this code
+    return reply(res, 503, {
+      error: 'Payments are not set up on the server yet.',
+      code: 'PAYMENTS_NOT_CONFIGURED'
+    });
   }
 
   if (isRateLimited(req)) {

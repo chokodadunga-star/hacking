@@ -437,6 +437,9 @@ if (checkoutForm) {
     payBtn.innerHTML = '<span>Processing...</span><div class="spinner"></div>';
     payBtn.disabled = true;
 
+    // Razorpay Test Key (public; used when the server can't create an order)
+    const RAZORPAY_KEY = 'rzp_test_UAM1SXwmXCfgmL';
+
     // Check if Razorpay is loaded
     if (typeof Razorpay === 'undefined') {
       // Wait for Razorpay to load
@@ -465,28 +468,39 @@ if (checkoutForm) {
     openRazorpay();
 
     async function openRazorpay() {
-      // The server creates the order (fixed ₹49 price) so the payment can be verified later
-      let order;
+      // Preferred: the server creates the order (fixed ₹49 price) so the payment can be
+      // verified before the email is sent. If the server isn't set up for that yet
+      // (no RAZORPAY_KEY_SECRET, or no server at all), open Razorpay directly as before.
+      let order = null;
       try {
         const orderResponse = await fetch('/api/create-order', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ name, email })
         });
-        order = await orderResponse.json();
-        if (!orderResponse.ok) throw new Error(order.error);
+        const data = await orderResponse.json().catch(() => ({}));
+        if (orderResponse.ok) {
+          order = data;
+        } else if (orderResponse.status === 404 || data.code === 'PAYMENTS_NOT_CONFIGURED') {
+          console.warn('Server orders not set up; opening Razorpay without an order');
+        } else {
+          throw new Error(data.error || 'Could not start the payment');
+        }
       } catch (err) {
-        console.error('Order error:', err);
-        resetButton();
-        alert('Payment initialization failed. Please try again.');
-        return;
+        if (err instanceof TypeError) {
+          console.warn('Order server unreachable; opening Razorpay without an order');
+        } else {
+          console.error('Order error:', err);
+          resetButton();
+          alert('Payment initialization failed. Please try again.');
+          return;
+        }
       }
 
       const options = {
-        key: order.keyId,
-        amount: order.amount, // in paise, set by the server (₹49 = 4900)
-        currency: order.currency,
-        order_id: order.orderId,
+        key: order ? order.keyId : RAZORPAY_KEY,
+        amount: order ? order.amount : 4900, // in paise (₹49 = 4900)
+        currency: order ? order.currency : 'INR',
         name: 'INVERSE MATRIX',
         description: 'Ethical Hacking Mastery Course - Lifetime Access',
         image: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">◆</text></svg>',
@@ -517,6 +531,7 @@ if (checkoutForm) {
           }
         }
       };
+      if (order) options.order_id = order.orderId;
 
       try {
         const rzp = new Razorpay(options);
