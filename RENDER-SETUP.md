@@ -1,4 +1,4 @@
-# Make the Confirm Email button work on ethicalinverse.space
+# Make the course email work on ethicalinverse.space
 
 Why it fails now: Render runs the site as a **Static Site**, which can only show
 pages. The email code never runs. The fix is a **Web Service**, which runs the
@@ -52,8 +52,7 @@ No quotes, no spaces before or after.
 
 At the top of the new service page there is a link like
 `https://inverse-matrix-web.onrender.com`. Open it, make a test payment as before,
-then click **Confirm Email**. You should see "✓ Email confirmed! Check your
-email." and get the email. Your real site keeps working while you test.
+You should see "✓ Email sent!" by itself and get the email. Your real site keeps working while you test.
 
 ## Step 3: Move your domain
 
@@ -68,7 +67,7 @@ The site may be down for a minute or two while the domain moves.
 
 ## Step 4: Final check
 
-Open `https://ethicalinverse.space`, make a test payment, click Confirm Email.
+Open `https://ethicalinverse.space` and make a test payment. The email sends by itself.
 
 If you see an error:
 

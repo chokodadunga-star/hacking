@@ -636,18 +636,27 @@ function showSuccess(email, name, paymentId = null, paymentProof = {}) {
         amount: 49,
         paymentId: paymentId || 'demo_' + Date.now()
       };
-      localStorage.setItem('hacklab_order', JSON.stringify(orderData));
+      try {
+        localStorage.setItem('hacklab_order', JSON.stringify(orderData));
+      } catch (err) {
+        console.warn('Order not saved in this browser:', err); // must not stop the email
+      }
 
-      // Send the email from the server (Resend key stays in .env, not here)
+      sendCourseEmail(confirmedEmail);
+    };
+
+    // Send the email from the server (Resend key stays in .env, not here)
+    const sendCourseEmail = function(confirmedEmail) {
       const emailStatus = document.getElementById('email-status');
       confirmEmailBtn.disabled = true;
       confirmEmailBtn.textContent = 'Sending...';
       emailStatus.textContent = '';
       emailStatus.className = 'email-status';
 
-      fetch('/api/send-email', {
+      const request = () => fetch('/api/send-email', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        keepalive: true, // finish sending even if the buyer closes the page
         body: JSON.stringify({
           email: confirmedEmail,
           name,
@@ -655,7 +664,14 @@ function showSuccess(email, name, paymentId = null, paymentProof = {}) {
           orderId: paymentProof.orderId,
           signature: paymentProof.signature
         })
-      })
+      });
+      const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+      // Phones often drop the connection for a moment when coming back from a UPI
+      // app, so try again twice before showing an error.
+      request()
+        .catch(() => wait(2000).then(request))
+        .catch(() => wait(4000).then(request))
         .then(async (response) => {
           // Only the real server replies { ok: true }. A static host answers
           // 200 with an empty body, which must not count as "sent".
@@ -664,10 +680,10 @@ function showSuccess(email, name, paymentId = null, paymentProof = {}) {
           throw new Error(data.error || 'Could not send the email. Please try again.');
         })
         .then(() => {
-          emailStatus.textContent = '✓ Email confirmed! Check your email.';
+          emailStatus.textContent = '✓ Email sent! Check your inbox and Spam folder. Wrong address? Fix it above and tap Send Again.';
           emailStatus.classList.add('success');
-          confirmEmailBtn.textContent = 'Confirmed';
-          emailConfirmInput.disabled = true;
+          confirmEmailBtn.disabled = false;
+          confirmEmailBtn.textContent = 'Send Again';
         })
         .catch((err) => {
           const reason = err instanceof TypeError
@@ -679,9 +695,12 @@ function showSuccess(email, name, paymentId = null, paymentProof = {}) {
           emailStatus.textContent = reason + help;
           emailStatus.classList.add('error');
           confirmEmailBtn.disabled = false;
-          confirmEmailBtn.textContent = 'Confirm Email';
+          confirmEmailBtn.textContent = 'Try Again';
         });
     };
+
+    // Send it straight away, without waiting for the buyer to click anything
+    confirmEmailBtn.click();
   }
 }
 
