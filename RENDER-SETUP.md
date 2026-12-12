@@ -83,7 +83,8 @@ When it all works, you can delete the old Static Site.
 ## Later
 
 - **Course link:** inverse-matrix-web → Environment → add `COURSE_DRIVE_LINK` = your
-  Google Drive link → Save. Buyers then get the link instead of the "Hello" email.
+  Google Drive link → Save. The congratulations email then
+  shows the "Open Your Course" button.
 - **Updates:** upload changed files to GitHub as usual. Render updates the site
   by itself.
 - **Free plan:** the service sleeps after about 15 minutes with no visitors, so
